@@ -48,6 +48,13 @@ public final class BrickAudioSynth {
         write(out, "unclamp", ratchetShort());
         write(out, "jam", jam());
         write(out, "horn", horn());
+        write(out, "ice", iceCrack());
+        write(out, "magnet", magnetZap());
+        write(out, "pin", snap(1174.66));
+        write(out, "switch_click", ratchetShort());
+        write(out, "ball_roll", bounce());
+        write(out, "loop_whoosh", swoosh(0.55, 220, 2600, 0.45));
+        write(out, "trophy", fanfare());
         write(out, "music_workshop", workshop());
         write(out, "music_focus", focus());
         write(out, "music_show", show());
@@ -243,6 +250,25 @@ public final class BrickAudioSynth {
         for (int i = 0; i < b.length; i++) {
             double t = i / (double) SR;
             b[i] = 0.25 * Math.signum(sine(110, t)) * env(t, 0.005, 0.1) + 0.2 * (NOISE.nextDouble() * 2 - 1) * env(t, 0.001, 0.05);
+        }
+        return b;
+    }
+
+    static double[] iceCrack() {
+        double[] b = buf(0.28);
+        add(b, noiseEnv(0.18, 0.001, 0.04, 0.55, 5800), 0, 0.8);
+        add(b, bell(2637.0, 0.24), 0, 0.45);
+        add(b, bell(3135.9, 0.20), (int) (0.03 * SR), 0.35);
+        return b;
+    }
+
+    static double[] magnetZap() {
+        double[] b = buf(0.32);
+        for (int i = 0; i < b.length; i++) {
+            double t = i / (double) SR;
+            double f = 920 * Math.exp(-t * 5) + 180;
+            double buzz = 0.4 * sine(f, t) + 0.25 * Math.signum(sine(f * 0.5, t));
+            b[i] = 0.5 * buzz * env(t, 0.002, 0.09) + 0.25 * (NOISE.nextDouble() * 2 - 1) * env(t, 0.001, 0.04);
         }
         return b;
     }

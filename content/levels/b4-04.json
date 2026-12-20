@@ -1,0 +1,43 @@
+{
+ "id": "b4-04",
+ "kind": "STORY",
+ "bay": 4,
+ "index": 49,
+ "title": "Twin Ice Blocks",
+ "difficulty": "CHALLENGE",
+ "moves": 12,
+ "colors": 5,
+ "seed": 2813,
+ "baseCoins": 12,
+ "layout": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "........",
+  ".jj..jj.",
+  ".jj..jj.",
+  ".jj..jj.",
+  ".jj..jj.",
+  "........",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "ICE"
+  },
+  {
+   "type": "COLOR",
+   "color": "YELLOW",
+   "count": 45
+  }
+ ],
+ "boNote": "Two big blocks of ice on the sides. Build a Nitro aiming across both \u2014 crack 'em together."
+}

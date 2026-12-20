@@ -350,6 +350,240 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bay4",
+   "name": "Heavy Construction & Crane Bay",
+   "vehicle": "titan",
+   "intro": "Steel girders, frost on the quarry door, and a six-wheel hauler waiting under the crane.",
+   "outro": "The Titan thunders down the quarry haul with its dump bed piled high!",
+   "repairs": [
+    {
+     "id": "b4-r1",
+     "name": "Thaw the quarry bay door",
+     "stars": 1,
+     "unlocksSlot": "CHASSIS,WHEELS",
+     "desc": "Chip off the frost and roll the Titan's 6x6 chassis onto the pads.",
+     "story": "Six axles, heavy steel crossbeams. Bo taps a tire. \"Built for ice, rocks, and big loads.\""
+    },
+    {
+     "id": "b4-r2",
+     "name": "Anchor the overhead crane",
+     "stars": 2,
+     "unlocksSlot": "ENGINE",
+     "desc": "Bolt down the gantry so we can drop the big block engine in.",
+     "story": "Juno cranks the chain winch. Sprocket wears a tiny yellow hard hat and supervises."
+    },
+    {
+     "id": "b4-r3",
+     "name": "Paint the safety chevrons",
+     "stars": 3,
+     "unlocksSlot": "COLOR",
+     "desc": "Bright quarry yellow so the whole yard sees the Titan coming.",
+     "story": "Crisp stripes down every beam. \"You can spot good work from across town,\" says Bo."
+    },
+    {
+     "id": "b4-r4",
+     "name": "Weld the heavy dump bed",
+     "stars": 4,
+     "unlocksSlot": "AERO",
+     "desc": "Reinforce the bed and add a cab visor for heavy hauls.",
+     "story": "The bed tips smoothly on its twin rams. Not a single rattle!"
+    },
+    {
+     "id": "b4-r5",
+     "name": "Fire up the floodlight mast",
+     "stars": 5,
+     "unlocksSlot": "UTILITY",
+     "desc": "Light up the quarry ramp for winter haul runs.",
+     "story": "Warm amber beams cut through the frost. Bay 4 is ready to roll!"
+    }
+   ],
+   "fixtures": [
+    {
+     "id": "b4-gantry",
+     "name": "Overhead Crane",
+     "repair": "b4-r1",
+     "designs": [
+      {
+       "id": "b4-gantry-0",
+       "name": "Steel Beam",
+       "price": 0
+      },
+      {
+       "id": "b4-gantry-1",
+       "name": "Yellow Hoist",
+       "price": 22
+      },
+      {
+       "id": "b4-gantry-2",
+       "name": "Dual Trolley Crane",
+       "price": 48
+      }
+     ]
+    },
+    {
+     "id": "b4-silo",
+     "name": "Parts Hopper",
+     "repair": "b4-r2",
+     "designs": [
+      {
+       "id": "b4-silo-0",
+       "name": "Open Crate",
+       "price": 0
+      },
+      {
+       "id": "b4-silo-1",
+       "name": "Steel Chute",
+       "price": 24
+      },
+      {
+       "id": "b4-silo-2",
+       "name": "Sorting Tower",
+       "price": 48
+      }
+     ]
+    },
+    {
+     "id": "b4-door",
+     "name": "Quarry Door",
+     "repair": "b4-r4",
+     "designs": [
+      {
+       "id": "b4-door-0",
+       "name": "Roll Gate",
+       "price": 0
+      },
+      {
+       "id": "b4-door-1",
+       "name": "Chevron Shutter",
+       "price": 22
+      },
+      {
+       "id": "b4-door-2",
+       "name": "Armoured Blast Door",
+       "price": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bay5",
+   "name": "Speed Lab & Rocket Strip",
+   "vehicle": "volt",
+   "intro": "Twin-jet telemetry, glowing magnet coils, and a rocket strip built for looping.",
+   "outro": "The Volt blasts through the rocket loop and steals the show!",
+   "repairs": [
+    {
+     "id": "b5-r1",
+     "name": "Power up the telemetry wall",
+     "stars": 1,
+     "unlocksSlot": "CHASSIS,WHEELS",
+     "desc": "Boot the screens and reveal the Volt's twin-jet dragster frame.",
+     "story": "Sleek, low, and narrow. Juno whistles. \"That's not a car, Bo \u2014 that's a brick rocket!\""
+    },
+    {
+     "id": "b5-r2",
+     "name": "Install the thruster mounts",
+     "stars": 2,
+     "unlocksSlot": "ENGINE",
+     "desc": "Bolt twin rocket nacelles behind the cockpit.",
+     "story": "Every bolt torqued in order. Bo checks twice; Juno checks the alignment laser."
+    },
+    {
+     "id": "b5-r3",
+     "name": "Coat the heat-shield bricks",
+     "stars": 3,
+     "unlocksSlot": "COLOR",
+     "desc": "High-visibility lab colors built for high-speed runs.",
+     "story": "Sprocket tries to race the laser pointer across the freshly polished nose cone."
+    },
+    {
+     "id": "b5-r4",
+     "name": "Calibrate the rocket wing",
+     "stars": 4,
+     "unlocksSlot": "AERO",
+     "desc": "Dial in downforce so the Volt sticks upside-down in the loop.",
+     "story": "\"Too little wing and you fly off. Too much and you slow down,\" Bo explains."
+    },
+    {
+     "id": "b5-r5",
+     "name": "Light the launch countdown tree",
+     "stars": 5,
+     "unlocksSlot": "UTILITY",
+     "desc": "Red, amber, amber, green \u2014 open the Brickyard Speed Lab!",
+     "story": "Three lights drop to green. Five bays glowing, five cars ready, one unbeatable team."
+    }
+   ],
+   "fixtures": [
+    {
+     "id": "b5-desk",
+     "name": "Telemetry Wall",
+     "repair": "b5-r1",
+     "designs": [
+      {
+       "id": "b5-desk-0",
+       "name": "CRT Monitor",
+       "price": 0
+      },
+      {
+       "id": "b5-desk-1",
+       "name": "Dual LCD Console",
+       "price": 24
+      },
+      {
+       "id": "b5-desk-2",
+       "name": "Holo Race Deck",
+       "price": 52
+      }
+     ]
+    },
+    {
+     "id": "b5-ramp",
+     "name": "Blast Deflector",
+     "repair": "b5-r2",
+     "designs": [
+      {
+       "id": "b5-ramp-0",
+       "name": "Concrete Wall",
+       "price": 0
+      },
+      {
+       "id": "b5-ramp-1",
+       "name": "Steel Louvers",
+       "price": 24
+      },
+      {
+       "id": "b5-ramp-2",
+       "name": "Cooling Jet Gate",
+       "price": 52
+      }
+     ]
+    },
+    {
+     "id": "b5-tree",
+     "name": "Launch Tree",
+     "repair": "b5-r4",
+     "designs": [
+      {
+       "id": "b5-tree-0",
+       "name": "Bulb Post",
+       "price": 0
+      },
+      {
+       "id": "b5-tree-1",
+       "name": "Pro Strip Tree",
+       "price": 22
+      },
+      {
+       "id": "b5-tree-2",
+       "name": "Laser Start Arch",
+       "price": 50
+      }
+     ]
+    }
+   ]
   }
  ],
  "vehicles": [
@@ -360,7 +594,8 @@
    "bay": "bay1",
    "speed": 3,
    "grip": 3,
-   "boost": 2
+   "boost": 2,
+   "weight": 4
   },
   {
    "id": "trailblazer",
@@ -369,7 +604,8 @@
    "bay": "bay2",
    "speed": 2,
    "grip": 4,
-   "boost": 3
+   "boost": 3,
+   "weight": 6
   },
   {
    "id": "apex",
@@ -378,7 +614,28 @@
    "bay": "bay3",
    "speed": 4,
    "grip": 2,
-   "boost": 3
+   "boost": 3,
+   "weight": 3
+  },
+  {
+   "id": "titan",
+   "name": "The Titan",
+   "nickname": "6x6 Monster Brick Hauler",
+   "bay": "bay4",
+   "speed": 2,
+   "grip": 5,
+   "boost": 3,
+   "weight": 8
+  },
+  {
+   "id": "volt",
+   "name": "The Volt",
+   "nickname": "Twin-Jet Rocket Dragster",
+   "bay": "bay5",
+   "speed": 5,
+   "grip": 2,
+   "boost": 4,
+   "weight": 2
   }
  ],
  "parts": [
@@ -1083,6 +1340,474 @@
    "source": "shop",
    "starter": false,
    "blurb": "A fresh coat of bricks."
+  },
+  {
+   "id": "titan-chassis-0",
+   "name": "Steel 6x6 Frame",
+   "slot": "CHASSIS",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 0,
+   "grip": 1,
+   "boost": 0,
+   "source": "starter",
+   "starter": true,
+   "blurb": "The frame everything snaps onto."
+  },
+  {
+   "id": "titan-chassis-1",
+   "name": "Heavy Truss Frame",
+   "slot": "CHASSIS",
+   "vehicle": "titan",
+   "price": 14,
+   "speed": 1,
+   "grip": 2,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "The frame everything snaps onto."
+  },
+  {
+   "id": "titan-chassis-2",
+   "name": "Quarry Armor Rig",
+   "slot": "CHASSIS",
+   "vehicle": "titan",
+   "price": 34,
+   "speed": 1,
+   "grip": 3,
+   "boost": 1,
+   "source": "shop",
+   "starter": false,
+   "blurb": "The frame everything snaps onto."
+  },
+  {
+   "id": "titan-wheels-0",
+   "name": "Dual-Axle Tyres",
+   "slot": "WHEELS",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 0,
+   "grip": 1,
+   "boost": 0,
+   "source": "starter",
+   "starter": true,
+   "blurb": "Grip for mud, speed for straights."
+  },
+  {
+   "id": "titan-wheels-1",
+   "name": "Ice Cleat Treads",
+   "slot": "WHEELS",
+   "vehicle": "titan",
+   "price": 12,
+   "speed": 0,
+   "grip": 3,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Grip for mud, speed for straights."
+  },
+  {
+   "id": "titan-wheels-2",
+   "name": "Monster Paddle 6x6",
+   "slot": "WHEELS",
+   "vehicle": "titan",
+   "price": 32,
+   "speed": 1,
+   "grip": 3,
+   "boost": 1,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Grip for mud, speed for straights."
+  },
+  {
+   "id": "titan-engine-0",
+   "name": "Heavy Diesel I6",
+   "slot": "ENGINE",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 1,
+   "grip": 0,
+   "boost": 1,
+   "source": "starter",
+   "starter": true,
+   "blurb": "More power for ramps and hills."
+  },
+  {
+   "id": "titan-engine-1",
+   "name": "Twin-Scroll V12",
+   "slot": "ENGINE",
+   "vehicle": "titan",
+   "price": 18,
+   "speed": 2,
+   "grip": 1,
+   "boost": 2,
+   "source": "shop",
+   "starter": false,
+   "blurb": "More power for ramps and hills."
+  },
+  {
+   "id": "titan-engine-2",
+   "name": "Crane-Torque Core",
+   "slot": "ENGINE",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 2,
+   "grip": 2,
+   "boost": 2,
+   "source": "blueprint",
+   "starter": false,
+   "blurb": "More power for ramps and hills."
+  },
+  {
+   "id": "titan-aero-0",
+   "name": "Dump Bed Shell",
+   "slot": "AERO",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 0,
+   "grip": 1,
+   "boost": 0,
+   "source": "starter",
+   "starter": true,
+   "blurb": "Air pushes the car down so it grips."
+  },
+  {
+   "id": "titan-aero-1",
+   "name": "Cab Snow Visor",
+   "slot": "AERO",
+   "vehicle": "titan",
+   "price": 12,
+   "speed": 1,
+   "grip": 1,
+   "boost": 1,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Air pushes the car down so it grips."
+  },
+  {
+   "id": "titan-aero-2",
+   "name": "Active Crane Boom",
+   "slot": "AERO",
+   "vehicle": "titan",
+   "price": 30,
+   "speed": 1,
+   "grip": 2,
+   "boost": 2,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Air pushes the car down so it grips."
+  },
+  {
+   "id": "titan-utility-0",
+   "name": "Hazard Beacon",
+   "slot": "UTILITY",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 0,
+   "grip": 0,
+   "boost": 1,
+   "source": "starter",
+   "starter": true,
+   "blurb": "Handy extras for big jobs."
+  },
+  {
+   "id": "titan-utility-1",
+   "name": "Front Snow Plow",
+   "slot": "UTILITY",
+   "vehicle": "titan",
+   "price": 12,
+   "speed": 0,
+   "grip": 2,
+   "boost": 1,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Handy extras for big jobs."
+  },
+  {
+   "id": "titan-utility-2",
+   "name": "Mega Floodlight",
+   "slot": "UTILITY",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 1,
+   "grip": 2,
+   "boost": 2,
+   "source": "gear",
+   "starter": false,
+   "blurb": "Handy extras for big jobs."
+  },
+  {
+   "id": "titan-color-0",
+   "name": "Quarry Yellow",
+   "slot": "COLOR",
+   "vehicle": "titan",
+   "price": 0,
+   "speed": 0,
+   "grip": 0,
+   "boost": 0,
+   "source": "starter",
+   "starter": true,
+   "blurb": "A fresh coat of bricks."
+  },
+  {
+   "id": "titan-color-1",
+   "name": "Arctic White",
+   "slot": "COLOR",
+   "vehicle": "titan",
+   "price": 12,
+   "speed": 0,
+   "grip": 0,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "A fresh coat of bricks."
+  },
+  {
+   "id": "titan-color-2",
+   "name": "Steel Orange",
+   "slot": "COLOR",
+   "vehicle": "titan",
+   "price": 26,
+   "speed": 0,
+   "grip": 0,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "A fresh coat of bricks."
+  },
+  {
+   "id": "volt-chassis-0",
+   "name": "Arrowhead Tub",
+   "slot": "CHASSIS",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 1,
+   "grip": 0,
+   "boost": 1,
+   "source": "starter",
+   "starter": true,
+   "blurb": "The frame everything snaps onto."
+  },
+  {
+   "id": "volt-chassis-1",
+   "name": "Hollow-Stud Spine",
+   "slot": "CHASSIS",
+   "vehicle": "volt",
+   "price": 14,
+   "speed": 2,
+   "grip": 1,
+   "boost": 1,
+   "source": "shop",
+   "starter": false,
+   "blurb": "The frame everything snaps onto."
+  },
+  {
+   "id": "volt-chassis-2",
+   "name": "Rocket Rail Frame",
+   "slot": "CHASSIS",
+   "vehicle": "volt",
+   "price": 36,
+   "speed": 2,
+   "grip": 1,
+   "boost": 2,
+   "source": "shop",
+   "starter": false,
+   "blurb": "The frame everything snaps onto."
+  },
+  {
+   "id": "volt-wheels-0",
+   "name": "Drag Skinny Fronts",
+   "slot": "WHEELS",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 1,
+   "grip": 0,
+   "boost": 0,
+   "source": "starter",
+   "starter": true,
+   "blurb": "Grip for mud, speed for straights."
+  },
+  {
+   "id": "volt-wheels-1",
+   "name": "Wide Grip Slicks",
+   "slot": "WHEELS",
+   "vehicle": "volt",
+   "price": 12,
+   "speed": 1,
+   "grip": 2,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Grip for mud, speed for straights."
+  },
+  {
+   "id": "volt-wheels-2",
+   "name": "Magnetic Lev Discs",
+   "slot": "WHEELS",
+   "vehicle": "volt",
+   "price": 32,
+   "speed": 2,
+   "grip": 2,
+   "boost": 1,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Grip for mud, speed for straights."
+  },
+  {
+   "id": "volt-engine-0",
+   "name": "Single-Jet Pack",
+   "slot": "ENGINE",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 1,
+   "grip": 0,
+   "boost": 1,
+   "source": "starter",
+   "starter": true,
+   "blurb": "More power for ramps and hills."
+  },
+  {
+   "id": "volt-engine-1",
+   "name": "Twin Afterburners",
+   "slot": "ENGINE",
+   "vehicle": "volt",
+   "price": 20,
+   "speed": 2,
+   "grip": 0,
+   "boost": 2,
+   "source": "shop",
+   "starter": false,
+   "blurb": "More power for ramps and hills."
+  },
+  {
+   "id": "volt-engine-2",
+   "name": "Hyper-Flux Drive",
+   "slot": "ENGINE",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 3,
+   "grip": 1,
+   "boost": 3,
+   "source": "blueprint",
+   "starter": false,
+   "blurb": "More power for ramps and hills."
+  },
+  {
+   "id": "volt-aero-0",
+   "name": "Speed Fin",
+   "slot": "AERO",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 0,
+   "grip": 1,
+   "boost": 0,
+   "source": "starter",
+   "starter": true,
+   "blurb": "Air pushes the car down so it grips."
+  },
+  {
+   "id": "volt-aero-1",
+   "name": "Loop Wing",
+   "slot": "AERO",
+   "vehicle": "volt",
+   "price": 14,
+   "speed": 1,
+   "grip": 2,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Air pushes the car down so it grips."
+  },
+  {
+   "id": "volt-aero-2",
+   "name": "Jet Canards",
+   "slot": "AERO",
+   "vehicle": "volt",
+   "price": 32,
+   "speed": 2,
+   "grip": 2,
+   "boost": 1,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Air pushes the car down so it grips."
+  },
+  {
+   "id": "volt-utility-0",
+   "name": "Chute Brake",
+   "slot": "UTILITY",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 0,
+   "grip": 0,
+   "boost": 1,
+   "source": "starter",
+   "starter": true,
+   "blurb": "Handy extras for big jobs."
+  },
+  {
+   "id": "volt-utility-1",
+   "name": "Ion Booster Pod",
+   "slot": "UTILITY",
+   "vehicle": "volt",
+   "price": 14,
+   "speed": 1,
+   "grip": 0,
+   "boost": 2,
+   "source": "shop",
+   "starter": false,
+   "blurb": "Handy extras for big jobs."
+  },
+  {
+   "id": "volt-utility-2",
+   "name": "Star-Pulse Core",
+   "slot": "UTILITY",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 2,
+   "grip": 1,
+   "boost": 2,
+   "source": "gear",
+   "starter": false,
+   "blurb": "Handy extras for big jobs."
+  },
+  {
+   "id": "volt-color-0",
+   "name": "Electric Cyan",
+   "slot": "COLOR",
+   "vehicle": "volt",
+   "price": 0,
+   "speed": 0,
+   "grip": 0,
+   "boost": 0,
+   "source": "starter",
+   "starter": true,
+   "blurb": "A fresh coat of bricks."
+  },
+  {
+   "id": "volt-color-1",
+   "name": "Solar Magenta",
+   "slot": "COLOR",
+   "vehicle": "volt",
+   "price": 12,
+   "speed": 0,
+   "grip": 0,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "A fresh coat of bricks."
+  },
+  {
+   "id": "volt-color-2",
+   "name": "Rocket Chrome",
+   "slot": "COLOR",
+   "vehicle": "volt",
+   "price": 28,
+   "speed": 0,
+   "grip": 0,
+   "boost": 0,
+   "source": "shop",
+   "starter": false,
+   "blurb": "A fresh coat of bricks."
   }
  ],
  "tracks": [
@@ -1114,11 +1839,11 @@
    ],
    "medals": [
     4.5,
-    5.0,
+    4.8,
     9.0
    ],
    "calibration": {
-    "starter": 7.7,
+    "starter": 8.8,
     "bestShop": 4.7,
     "bestAll": 4.4
    }
@@ -1150,14 +1875,14 @@
     }
    ],
    "medals": [
-    5.1,
-    5.5,
-    8.8
+    5.3,
+    5.4,
+    8.7
    ],
    "calibration": {
-    "starter": 8.1,
+    "starter": 8.5,
     "bestShop": 5.3,
-    "bestAll": 5.1
+    "bestAll": 5.2
    }
   },
   {
@@ -1188,14 +1913,426 @@
    ],
    "medals": [
     4.6,
-    5.0,
-    8.5
+    4.7,
+    8.3
    ],
    "calibration": {
-    "starter": 7.3,
-    "bestShop": 4.7,
-    "bestAll": 4.6
+    "starter": 8.1,
+    "bestShop": 4.6,
+    "bestAll": 4.5
    }
+  },
+  {
+   "id": "quarry-haul",
+   "name": "Quarry Haul",
+   "vehicle": "titan",
+   "segments": [
+    {
+     "type": "straight",
+     "length": 24
+    },
+    {
+     "type": "ice",
+     "length": 26
+    },
+    {
+     "type": "hill",
+     "length": 24
+    },
+    {
+     "type": "mud",
+     "length": 18
+    },
+    {
+     "type": "ice",
+     "length": 20
+    }
+   ],
+   "medals": [
+    5.3,
+    5.4,
+    8.9
+   ],
+   "calibration": {
+    "starter": 8.7,
+    "bestShop": 5.3,
+    "bestAll": 5.2
+   }
+  },
+  {
+   "id": "rocket-loop",
+   "name": "Rocket Loop",
+   "vehicle": "volt",
+   "segments": [
+    {
+     "type": "straight",
+     "length": 32
+    },
+    {
+     "type": "boost",
+     "length": 44
+    },
+    {
+     "type": "loop",
+     "length": 42
+    },
+    {
+     "type": "boost",
+     "length": 36
+    },
+    {
+     "type": "ice",
+     "length": 18
+    },
+    {
+     "type": "straight",
+     "length": 30
+    }
+   ],
+   "medals": [
+    6.0,
+    6.2,
+    9.8
+   ],
+   "calibration": {
+    "starter": 9.6,
+    "bestShop": 6.1,
+    "bestAll": 5.9
+   }
+  }
+ ],
+ "chassisBlocks": [
+  {
+   "id": "blk-light-frame",
+   "name": "Hollow Beam",
+   "color": "SILVER",
+   "price": 15,
+   "speed": 1,
+   "grip": 0,
+   "boost": 0,
+   "weight": -1,
+   "blurb": "Saves weight for faster launches."
+  },
+  {
+   "id": "blk-iron-ballast",
+   "name": "Iron Ballast",
+   "color": "STEEL",
+   "price": 18,
+   "speed": 0,
+   "grip": 1,
+   "boost": 0,
+   "weight": 2,
+   "blurb": "Heavy steel holds firm on Frost Ice."
+  },
+  {
+   "id": "blk-turbo-brick",
+   "name": "Turbo Brick",
+   "color": "RED",
+   "price": 24,
+   "speed": 1,
+   "grip": 0,
+   "boost": 1,
+   "weight": 0,
+   "blurb": "Adds punch on ramps and boost pads."
+  },
+  {
+   "id": "blk-grip-pad",
+   "name": "Studded Skid",
+   "color": "YELLOW",
+   "price": 20,
+   "speed": 0,
+   "grip": 2,
+   "boost": 0,
+   "weight": 1,
+   "blurb": "Extra bite through mud and ice."
+  },
+  {
+   "id": "blk-cell-pack",
+   "name": "Power Cell",
+   "color": "CYAN",
+   "price": 26,
+   "speed": 0,
+   "grip": 0,
+   "boost": 2,
+   "weight": 1,
+   "blurb": "High output for hills and loops."
+  },
+  {
+   "id": "blk-carbon-plate",
+   "name": "Aero Plate",
+   "color": "BLUE",
+   "price": 28,
+   "speed": 2,
+   "grip": 0,
+   "boost": 0,
+   "weight": -1,
+   "blurb": "Featherweight speed plate."
+  },
+  {
+   "id": "blk-snow-anchor",
+   "name": "Quarry Anchor",
+   "color": "ORANGE",
+   "price": 30,
+   "speed": 0,
+   "grip": 2,
+   "boost": 1,
+   "weight": 2,
+   "blurb": "Ultimate traction block for heavy bays."
+  },
+  {
+   "id": "blk-nitro-can",
+   "name": "Nitro Tank",
+   "color": "MAGENTA",
+   "price": 34,
+   "speed": 1,
+   "grip": 0,
+   "boost": 2,
+   "weight": 0,
+   "blurb": "Blasts straight through stunt loops."
+  }
+ ],
+ "trackPieces": [
+  {
+   "type": "straight",
+   "name": "Straight",
+   "length": 28,
+   "price": 0,
+   "starter": true,
+   "blurb": "Fast flat tarmac."
+  },
+  {
+   "type": "ramp",
+   "name": "Jump Ramp",
+   "length": 20,
+   "price": 0,
+   "starter": true,
+   "blurb": "Launch high with Speed + Boost."
+  },
+  {
+   "type": "mud",
+   "name": "Mud Pit",
+   "length": 18,
+   "price": 0,
+   "starter": true,
+   "blurb": "Grip and low gears win here."
+  },
+  {
+   "type": "hill",
+   "name": "Steep Hill",
+   "length": 18,
+   "price": 0,
+   "starter": true,
+   "blurb": "Torque climbs it fastest."
+  },
+  {
+   "type": "ice",
+   "name": "Ice Sheet",
+   "length": 24,
+   "price": 25,
+   "starter": false,
+   "blurb": "Weight + Grip prevent sliding."
+  },
+  {
+   "type": "boost",
+   "name": "Boost Pad",
+   "length": 26,
+   "price": 30,
+   "starter": false,
+   "blurb": "Rocket strip for top speed."
+  },
+  {
+   "type": "loop",
+   "name": "Stunt Loop",
+   "length": 36,
+   "price": 45,
+   "starter": false,
+   "blurb": "Full 360 upside-down loop!"
+  }
+ ],
+ "cups": [
+  {
+   "id": "cup-rally",
+   "name": "Brickyard Rally Cup",
+   "unlockBay": "b1-r5",
+   "rewardCoins": 35,
+   "tracks": [
+    "pit-lane-sprint",
+    "mud-mountain",
+    "pit-lane-sprint"
+   ],
+   "rivals": [
+    {
+     "name": "Bo",
+     "vehicle": "comet",
+     "speed": 4,
+     "grip": 4,
+     "boost": 3,
+     "weight": 4,
+     "driveTeeth": 16,
+     "wheelTeeth": 16,
+     "color": 4292449576
+    },
+    {
+     "name": "Juno",
+     "vehicle": "apex",
+     "speed": 5,
+     "grip": 3,
+     "boost": 3,
+     "weight": 3,
+     "driveTeeth": 24,
+     "wheelTeeth": 16,
+     "color": 4281307104
+    },
+    {
+     "name": "Sprocket",
+     "vehicle": "trailblazer",
+     "speed": 3,
+     "grip": 5,
+     "boost": 3,
+     "weight": 6,
+     "driveTeeth": 16,
+     "wheelTeeth": 24,
+     "color": 4294085659
+    }
+   ]
+  },
+  {
+   "id": "cup-mud",
+   "name": "Off-Road Torque Cup",
+   "unlockBay": "b2-r5",
+   "rewardCoins": 45,
+   "tracks": [
+    "mud-mountain",
+    "quarry-haul",
+    "mud-mountain"
+   ],
+   "rivals": [
+    {
+     "name": "Bo",
+     "vehicle": "trailblazer",
+     "speed": 4,
+     "grip": 6,
+     "boost": 4,
+     "weight": 6,
+     "driveTeeth": 16,
+     "wheelTeeth": 24,
+     "color": 4292449576
+    },
+    {
+     "name": "Juno",
+     "vehicle": "comet",
+     "speed": 6,
+     "grip": 4,
+     "boost": 4,
+     "weight": 4,
+     "driveTeeth": 16,
+     "wheelTeeth": 16,
+     "color": 4281307104
+    },
+    {
+     "name": "Sprocket",
+     "vehicle": "titan",
+     "speed": 3,
+     "grip": 7,
+     "boost": 4,
+     "weight": 8,
+     "driveTeeth": 8,
+     "wheelTeeth": 24,
+     "color": 4294085659
+    }
+   ]
+  },
+  {
+   "id": "cup-frost",
+   "name": "Frost Quarry Cup",
+   "unlockBay": "b4-r5",
+   "rewardCoins": 60,
+   "tracks": [
+    "quarry-haul",
+    "mud-mountain",
+    "wind-tunnel-strip"
+   ],
+   "rivals": [
+    {
+     "name": "Bo",
+     "vehicle": "titan",
+     "speed": 5,
+     "grip": 7,
+     "boost": 5,
+     "weight": 8,
+     "driveTeeth": 16,
+     "wheelTeeth": 24,
+     "color": 4292449576
+    },
+    {
+     "name": "Juno",
+     "vehicle": "apex",
+     "speed": 7,
+     "grip": 5,
+     "boost": 6,
+     "weight": 4,
+     "driveTeeth": 24,
+     "wheelTeeth": 16,
+     "color": 4281307104
+    },
+    {
+     "name": "Sprocket",
+     "vehicle": "trailblazer",
+     "speed": 5,
+     "grip": 7,
+     "boost": 5,
+     "weight": 6,
+     "driveTeeth": 16,
+     "wheelTeeth": 24,
+     "color": 4294085659
+    }
+   ]
+  },
+  {
+   "id": "cup-rocket",
+   "name": "Grand Rocket Cup",
+   "unlockBay": "b5-r5",
+   "rewardCoins": 80,
+   "tracks": [
+    "wind-tunnel-strip",
+    "rocket-loop",
+    "pit-lane-sprint"
+   ],
+   "rivals": [
+    {
+     "name": "Bo",
+     "vehicle": "apex",
+     "speed": 8,
+     "grip": 5,
+     "boost": 7,
+     "weight": 3,
+     "driveTeeth": 24,
+     "wheelTeeth": 16,
+     "color": 4292449576
+    },
+    {
+     "name": "Juno",
+     "vehicle": "volt",
+     "speed": 9,
+     "grip": 4,
+     "boost": 8,
+     "weight": 2,
+     "driveTeeth": 24,
+     "wheelTeeth": 8,
+     "color": 4281307104
+    },
+    {
+     "name": "Sprocket",
+     "vehicle": "comet",
+     "speed": 7,
+     "grip": 6,
+     "boost": 6,
+     "weight": 4,
+     "driveTeeth": 16,
+     "wheelTeeth": 16,
+     "color": 4294085659
+    }
+   ]
   }
  ]
 }

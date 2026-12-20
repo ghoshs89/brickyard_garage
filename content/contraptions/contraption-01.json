@@ -1,0 +1,22 @@
+{
+ "id": "contraption-01",
+ "index": 1,
+ "bay": 1,
+ "title": "First Pin Drop",
+ "prompt": "Pull the right pin so the steel ball lands safely in the bucket \u2014 not the oil pit!",
+ "lesson": "Trace straight down before you pull any pin.",
+ "boNote": "Every chute leads somewhere. Look to the bottom first.",
+ "hintConcept": "Pull the pin above the bucket (B), keep the oil-pit pin closed or route away.",
+ "rewardCoins": 18,
+ "rewardTool": "WRENCH",
+ "grid": [
+  "#S..#.#",
+  "#P..#.#",
+  "#\\..#.#",
+  "#.P.#.#",
+  "#XB.#.#",
+  "#######"
+ ],
+ "witnessPins": [23, 8],
+ "witnessSwitches": []
+}

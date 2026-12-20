@@ -10,7 +10,7 @@ public final class Step {
     public enum Type {
         SWAP, SWAP_BOUNCE, MATCH_POP, POWERUP_SPAWN, POWERUP_FIRE, COMBO_DETONATE, BUGGY_FLIGHT,
         GRAVITY_DROP, PORTAL_WARP, CONVEYOR_SHIFT, OIL_SPREAD, PART_COLLECT, DEADLOCK_SHUFFLE,
-        VICTORY_LAP, TOOL_USE
+        VICTORY_LAP, TOOL_USE, MAGNET_ZAP
     }
 
     public final Type type;
@@ -19,6 +19,8 @@ public final class Step {
     public final int kind;     // power-up kind for POWERUP_* steps, tool index for TOOL_USE
     public boolean crateHit;
     public boolean clampBroken;
+    public boolean iceHit;
+    public boolean magnetZapped;
     public Snapshot after;
 
     public Step(Type type, int[] cells, int a, int b, int kind) {
@@ -31,7 +33,7 @@ public final class Step {
 
     /** A frozen copy of the visible board. */
     public static final class Snapshot {
-        public final byte[] entity, color, power, layers, clamp, floor;
+        public final byte[] entity, color, power, layers, clamp, ice, floor;
         public final int[] uid;
         public final int[] remaining;
         public final int[] refillPos;
@@ -43,6 +45,7 @@ public final class Step {
             power = bd.power.clone();
             layers = bd.layers.clone();
             clamp = bd.clamp.clone();
+            ice = bd.ice.clone();
             floor = bd.floor.clone();
             uid = bd.uid.clone();
             remaining = new int[bd.level.goals.size()];

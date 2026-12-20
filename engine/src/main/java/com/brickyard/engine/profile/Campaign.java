@@ -19,6 +19,7 @@ public final class Campaign {
     public final List<String> story = new ArrayList<>();
     public final List<Unlockable> blueprints = new ArrayList<>();
     public final List<Unlockable> gears = new ArrayList<>();
+    public final List<Unlockable> contraptions = new ArrayList<>();
     public String trackDayUnlock = "";
     public int levelsPerBay = 15;
 
@@ -30,6 +31,7 @@ public final class Campaign {
         c.trackDayUnlock = Json.getString(m, "trackDayUnlock", "");
         for (Object o : Json.getList(m, "blueprints")) c.blueprints.add(unl(o, "unlockAfter"));
         for (Object o : Json.getList(m, "gears")) c.gears.add(unl(o, "unlockRepair"));
+        for (Object o : Json.getList(m, "contraptions")) c.contraptions.add(unl(o, "unlockAfter"));
         return c;
     }
 
@@ -62,6 +64,11 @@ public final class Campaign {
 
     public Unlockable gear(String id) {
         for (Unlockable u : gears) if (u.id.equals(id)) return u;
+        return null;
+    }
+
+    public Unlockable contraption(String id) {
+        for (Unlockable u : contraptions) if (u.id.equals(id)) return u;
         return null;
     }
 }

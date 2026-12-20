@@ -1,0 +1,21 @@
+{
+ "id": "contraption-04",
+ "index": 4,
+ "bay": 2,
+ "title": "Heavy Pressure Plate",
+ "prompt": "Drop the heavy iron ball onto Plate 1 to open Gate A for the steel ball!",
+ "lesson": "Only Heavy iron balls (amber rim) can trigger floor pressure plates.",
+ "boNote": "Use weight to unlock the path before dropping the light ball.",
+ "hintConcept": "Pull BOTH pins so the heavy ball crosses plate 1 and opens gate a.",
+ "rewardCoins": 24,
+ "rewardTool": "WRENCH",
+ "grid": [
+  "#H.#S#",
+  "#P.#P#",
+  "#1.#a#",
+  "#B.#B#",
+  "######"
+ ],
+ "witnessPins": [7, 10],
+ "witnessSwitches": []
+}

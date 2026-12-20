@@ -49,6 +49,18 @@ public final class BlueprintForge {
         new Spec(10, 6, 6, 4, 3, "RUST", 8, 1, "Polish Plan", "Watch the refill queue at the top. You know what's coming!", "The visible queue lets you plan the cascade."),
         new Spec(11, 6, 6, 4, 4, "CLAMP2", 3, 1, "Double Clamps", "Double clamps need two hits each. Count carefully.", "Count the hits each obstacle needs."),
         new Spec(12, 6, 6, 4, 4, "MIX", 4, 1, "Fusion Core Blueprint", "My hardest blueprint. Four moves. Take as long as you like.", "Big plans are many small plans in a row."),
+        new Spec(13, 6, 6, 4, 3, "ICE", 4, 0, "Frost Crack", "Thin ice cracks from any match inside or right beside it.", "One good match can melt two icy squares at once."),
+        new Spec(14, 6, 6, 4, 3, "ICE2", 3, 1, "Deep Frost Plan", "Thick ice needs two hits. Line up a Nitro to crack both layers fast.", "Plan the first hit to set up the second."),
+        new Spec(15, 6, 6, 4, 4, "ICE", 5, 1, "Glacier Clear", "Four moves, five icy bricks. Watch the refill queue!", "Use incoming drops to trigger free cracks."),
+        new Spec(16, 6, 6, 4, 3, "MAGNET", 2, 1, "First Zap", "Each Magnet Coil takes two hits and blasts its four neighbors.", "Break one coil right next to the other for a free chain hit!"),
+        new Spec(17, 6, 6, 4, 3, "MAGNET", 3, 2, "Chain Polarity", "Two power-ups and three live coils. Find the key spark.", "Save your power-up for the turn that breaks a coil."),
+        new Spec(18, 6, 6, 4, 4, "MAGICE", 4, 1, "Titan Engine Blueprint", "Frost and Magnet Coils together! Crack the ice with coil zaps.", "A breaking coil cracks adjacent frost for free."),
+        new Spec(19, 6, 6, 4, 4, "CRATE2", 4, 2, "Quarry Blast", "Double crates and twin power-ups. One order wins in four moves.", "Try swapping the two power-ups if they meet."),
+        new Spec(20, 6, 6, 4, 4, "CLAMP2", 4, 2, "Clamp Lockout", "Double clamps need steady focus. Count every hit.", "Pick the move that hits two clamps at once."),
+        new Spec(21, 6, 6, 4, 3, "MAGNET", 3, 2, "Cross-Zap Study", "Three Magnet Coils, three moves. One wrong move wastes a zap.", "Check which coil triggers a cascade first."),
+        new Spec(22, 6, 6, 4, 3, "MAGICE", 4, 2, "Sub-Zero Coils", "Cold coils with power-ups ready. Line up the combo!", "Break a coil early to open up the icy squares."),
+        new Spec(23, 6, 6, 4, 3, "OIL", 4, 1, "Lab Containment", "Four oil spills and three moves. Don't let a spill grow!", "Every single move must clean at least one oil tile."),
+        new Spec(24, 6, 6, 4, 4, "MAGICE", 4, 1, "Hyper-Flux Blueprint", "Master Blueprint 24! Four moves to unlock the Volt's Hyper-Flux Drive.", "Read the board, check the refills, and strike with precision."),
     };
 
     public static void forgeAll(Path contentDir, List<String> only) throws IOException {
@@ -130,10 +142,12 @@ public final class BlueprintForge {
             }
         List<Object> goals = new ArrayList<>();
         int placed = 0, tries = 0;
-        boolean crates = false, clamps = false, oil = false, rust = false;
+        boolean crates = false, clamps = false, oil = false, rust = false, ice = false, magnet = false;
         while (placed < s.count && tries++ < 200) {
             int r = 1 + rng.nextInt(s.rows - 1), c = rng.nextInt(s.cols);
-            String kind = s.obstacle.equals("MIX") ? (rng.nextInt(2) == 0 ? "CRATE1" : "CLAMP1") : s.obstacle;
+            String kind = s.obstacle.equals("MIX") ? (rng.nextInt(2) == 0 ? "CRATE1" : "CLAMP1")
+                    : s.obstacle.equals("MAGICE") ? (placed < 2 ? "MAGNET" : "ICE")
+                    : s.obstacle;
             switch (kind) {
                 case "CRATE1": case "CRATE2":
                     if (!Character.isLetter(lay[r][c]) || ov[r][c] != '.') continue;
@@ -147,6 +161,12 @@ public final class BlueprintForge {
                 case "RUST":
                     if (flo[r][c] != '.') continue;
                     flo[r][c] = 'r'; rust = true; break;
+                case "ICE": case "ICE2":
+                    if (!Character.isLetter(lay[r][c]) || ov[r][c] != '.') continue;
+                    ov[r][c] = kind.equals("ICE2") ? 'j' : 'i'; ice = true; break;
+                case "MAGNET":
+                    if (!Character.isLetter(lay[r][c]) || ov[r][c] != '.') continue;
+                    lay[r][c] = 'm'; magnet = true; break;
                 default: continue;
             }
             placed++;
@@ -160,6 +180,8 @@ public final class BlueprintForge {
         if (clamps) goals.add(goal("CLAMP"));
         if (oil) goals.add(goal("OIL"));
         if (rust) goals.add(goal("RUST"));
+        if (ice) goals.add(goal("ICE"));
+        if (magnet) goals.add(goal("MAGNET"));
         if (goals.isEmpty()) return null;
         List<Object> refills = new ArrayList<>();
         for (int c = 0; c < s.cols; c++) {

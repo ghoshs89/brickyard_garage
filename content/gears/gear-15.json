@@ -1,0 +1,40 @@
+{
+ "id": "gear-15",
+ "index": 15,
+ "bay": 4,
+ "title": "One-Way Ratchet",
+ "prompt": "Connect the motor to the CW ratchet drum without locking the pawl!",
+ "lesson": "A one-way ratchet ONLY turns the way its arrow points. Flip direction with the right number of gears!",
+ "boNote": "Count the flips carefully \u2014 one wrong mesh and the pawl locks solid.",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 16,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "teeth": 16,
+   "role": "output",
+   "wantDir": "CW",
+   "label": "Ratchet",
+   "ratchet": "CW"
+  }
+ ],
+ "tray": [
+  2,
+  2,
+  0
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 24,
+ "hintConcept": "Two flips make CW -> CCW -> CW! Place one idler right between the motor and ratchet.",
+ "witness": [[7, 5, 16, 0]]
+}

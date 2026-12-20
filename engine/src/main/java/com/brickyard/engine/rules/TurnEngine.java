@@ -23,8 +23,10 @@ public final class TurnEngine {
     private final boolean record;
     private TurnResult res;
     private final ArrayDeque<int[]> fireQ = new ArrayDeque<>(); // {cell, power, color, carried, track}
+    private final ArrayDeque<Integer> zapQ = new ArrayDeque<>(); // magnet coils bursting into 4-way cross zaps
     private int oilCleared;
-    private boolean stepCrateHit, stepClampBroken;
+    private int turnCascade;
+    private boolean stepCrateHit, stepClampBroken, stepIceHit, stepMagnetZapped;
     private boolean[] reserved;
 
     public TurnEngine(Board board, boolean record) {
@@ -46,8 +48,11 @@ public final class TurnEngine {
     public TurnResult apply(Action a) {
         res = new TurnResult();
         oilCleared = 0;
+        turnCascade = 0;
         stepCrateHit = false;
         stepClampBroken = false;
+        stepIceHit = false;
+        stepMagnetZapped = false;
         reserved = new boolean[b.n];
         if (isOver(b)) { res.status = TurnResult.Status.INVALID; return res; }
 
@@ -163,9 +168,12 @@ public final class TurnEngine {
         for (int guard = 0; guard < 500; guard++) {
             boolean did = false;
             if (!fireQ.isEmpty()) { processFires(); did = true; }
+            if (!zapQ.isEmpty()) { processZaps(); did = true; }
             if (settle()) did = true;
             List<MatchFinder.Group> groups = MatchFinder.find(b);
             if (!groups.isEmpty()) {
+                turnCascade++;
+                if (turnCascade > b.maxCascade) b.maxCascade = turnCascade;
                 clearGroups(groups, swapCells, claw);
                 swapCells = null;
                 claw = false;
@@ -181,12 +189,12 @@ public final class TurnEngine {
         for (MatchFinder.Group g : groups) {
             int spawn = -1;
             if (g.power != Kinds.NONE) {
-                if (swapCells != null) for (int s : swapCells) if (spawn < 0 && g.cells.contains(s) && b.clamp[s] == 0) spawn = s;
-                if (spawn < 0 && g.intersection >= 0 && b.clamp[g.intersection] == 0) spawn = g.intersection;
+                if (swapCells != null) for (int s : swapCells) if (spawn < 0 && g.cells.contains(s) && b.clamp[s] == 0 && b.ice[s] == 0) spawn = s;
+                if (spawn < 0 && g.intersection >= 0 && b.clamp[g.intersection] == 0 && b.ice[g.intersection] == 0) spawn = g.intersection;
                 if (spawn < 0) {
                     int mid = g.cells.get(g.cells.size() / 2);
-                    if (b.clamp[mid] == 0) spawn = mid;
-                    else for (int c : g.cells) if (b.clamp[c] == 0) { spawn = c; break; }
+                    if (b.clamp[mid] == 0 && b.ice[mid] == 0) spawn = mid;
+                    else for (int c : g.cells) if (b.clamp[c] == 0 && b.ice[c] == 0) { spawn = c; break; }
                 }
             }
             boolean track = false;
@@ -204,6 +212,7 @@ public final class TurnEngine {
                 clearRust(spawn);
                 b.power[spawn] = g.power;
                 b.color[spawn] = -1;
+                b.powersBuilt++;
                 spawns.add(new int[]{spawn, g.power});
                 if (swapCells != null && (spawn == swapCells[0] || spawn == swapCells[1])) {
                     if (claw && g.power == Kinds.SPRAYER) addPraise(TurnResult.Praise.SMART_CLAW);
@@ -211,12 +220,12 @@ public final class TurnEngine {
                 }
             }
             if (track) for (int c : g.cells) paintTrack(c);
-            // Each adjacent crate or oil spill takes one hit per match group.
+            // Each adjacent crate, magnet coil, oil spill, or frost ice tile takes one hit per match group.
             boolean[] hitOnce = new boolean[b.n];
             for (int c : g.cells)
                 for (int nb : neighbors(c)) {
                     if (inGroup[nb] || hitOnce[nb]) continue;
-                    if (b.entity[nb] == Kinds.CRATE || b.entity[nb] == Kinds.OIL) {
+                    if (b.entity[nb] == Kinds.CRATE || b.entity[nb] == Kinds.OIL || b.entity[nb] == Kinds.MAGNET || b.ice[nb] > 0) {
                         hitOnce[nb] = true;
                         hit(nb);
                     }
@@ -228,15 +237,17 @@ public final class TurnEngine {
 
     // =================================================================== damage model
 
-    /** A matched piece: a clamp loses a layer (piece stays), otherwise the piece is collected. */
+    /** A matched piece: ice or clamp loses a layer (piece stays), otherwise the piece is collected. */
     private void hitMatched(int i) {
+        if (b.ice[i] > 0) { crackIce(i); return; }
         if (b.clamp[i] > 0) { unclamp(i); return; }
         removePiece(i);
     }
 
-    /** One hit from a blast, a neighbouring match, a tool or a buggy. */
+    /** One hit from a blast, a neighbouring match, a magnet zap, a tool or a buggy. */
     void hit(int i) {
         if (i < 0 || i >= b.n || !L.active[i]) return;
+        if (b.ice[i] > 0) { crackIce(i); return; }
         switch (b.entity[i]) {
             case Kinds.PIECE:
                 if (b.clamp[i] > 0) { unclamp(i); return; }
@@ -252,7 +263,22 @@ public final class TurnEngine {
                     b.uid[i] = 0;
                     countGoal(GoalSpec.Type.CRATE);
                     res.obstaclesCleared++;
+                    b.obstaclesHit++;
                     clearRust(i);
+                }
+                return;
+            case Kinds.MAGNET:
+                b.layers[i]--;
+                stepMagnetZapped = true;
+                if (b.layers[i] <= 0) {
+                    b.entity[i] = Kinds.EMPTY;
+                    b.layers[i] = 0;
+                    b.uid[i] = 0;
+                    countGoal(GoalSpec.Type.MAGNET);
+                    res.obstaclesCleared++;
+                    b.obstaclesHit++;
+                    clearRust(i);
+                    zapQ.add(i);
                 }
                 return;
             case Kinds.OIL:
@@ -260,6 +286,7 @@ public final class TurnEngine {
                 b.uid[i] = 0;
                 oilCleared++;
                 res.obstaclesCleared++;
+                b.obstaclesHit++;
                 clearRust(i);
                 return;
             case Kinds.PART:
@@ -269,17 +296,41 @@ public final class TurnEngine {
         }
     }
 
+    private void crackIce(int i) {
+        stepIceHit = true;
+        b.ice[i]--;
+        if (b.ice[i] == 0) {
+            countGoal(GoalSpec.Type.ICE);
+            res.obstaclesCleared++;
+            b.obstaclesHit++;
+        }
+    }
+
     private void unclamp(int i) {
         stepClampBroken = true;
         b.clamp[i]--;
         if (b.clamp[i] == 0) {
             countGoal(GoalSpec.Type.CLAMP);
             res.obstaclesCleared++;
+            b.obstaclesHit++;
         }
     }
 
     private boolean isHittable(int i) {
-        return b.entity[i] == Kinds.PIECE || b.entity[i] == Kinds.CRATE || b.entity[i] == Kinds.OIL || b.floor[i] == Kinds.FLOOR_RUST;
+        return b.ice[i] > 0 || b.entity[i] == Kinds.PIECE || b.entity[i] == Kinds.CRATE
+                || b.entity[i] == Kinds.MAGNET || b.entity[i] == Kinds.OIL || b.floor[i] == Kinds.FLOOR_RUST;
+    }
+
+    private void processZaps() {
+        int guard = 0;
+        while (!zapQ.isEmpty() && guard++ < 200) {
+            int center = zapQ.poll();
+            List<Integer> targets = neighbors(center);
+            int[] arr = toArray(targets);
+            stepMagnetZapped = true;
+            add(new Step(Step.Type.MAGNET_ZAP, arr, center, -1, 0));
+            for (int t : targets) hit(t);
+        }
     }
 
     private void removePiece(int i) {
@@ -407,6 +458,8 @@ public final class TurnEngine {
                     if (!ok(i, from)) continue;
                     if (t == GoalSpec.Type.CRATE && b.entity[i] == Kinds.CRATE) cand.add(i);
                     else if (t == GoalSpec.Type.CLAMP && b.clamp[i] > 0) cand.add(i);
+                    else if (t == GoalSpec.Type.ICE && b.ice[i] > 0) cand.add(i);
+                    else if (t == GoalSpec.Type.MAGNET && b.entity[i] == Kinds.MAGNET) cand.add(i);
                     else if (t == GoalSpec.Type.RUST && b.floor[i] == Kinds.FLOOR_RUST) cand.add(i);
                 }
             }
@@ -451,6 +504,7 @@ public final class TurnEngine {
         int d = to;
         takeOut(from);
         takeOut(to);
+        b.combosFired++;
         addPraise(TurnResult.Praise.COMBO_CHAIN);
         byte lo = (byte) Math.min(pf, pt), hi = (byte) Math.max(pf, pt);
         boolean nitroA = Kinds.isNitro(pf), nitroB = Kinds.isNitro(pt);
@@ -469,7 +523,7 @@ public final class TurnEngine {
             int col = mostCommonColor();
             List<Integer> converted = new ArrayList<>();
             for (int i = 0; i < b.n; i++)
-                if (L.active[i] && b.entity[i] == Kinds.PIECE && b.power[i] == Kinds.NONE && b.color[i] == col && b.clamp[i] == 0) {
+                if (L.active[i] && b.entity[i] == Kinds.PIECE && b.power[i] == Kinds.NONE && b.color[i] == col && b.clamp[i] == 0 && b.ice[i] == 0) {
                     byte p = other;
                     if (Kinds.isNitro(other)) p = b.rng.nextInt(2) == 0 ? Kinds.NITRO_H : Kinds.NITRO_V;
                     countColor(b.color[i]);
@@ -668,7 +722,7 @@ public final class TurnEngine {
         List<int[]> opts = new ArrayList<>();
         for (int i = 0; i < b.n; i++) {
             if (!L.active[i] || b.entity[i] != Kinds.OIL) continue;
-            for (int nb : neighbors(i)) if (b.isPlainPiece(nb) && b.clamp[nb] == 0) opts.add(new int[]{i, nb});
+            for (int nb : neighbors(i)) if (b.isPlainPiece(nb) && b.clamp[nb] == 0 && b.ice[nb] == 0) opts.add(new int[]{i, nb});
         }
         if (opts.isEmpty()) return;
         int[] o = opts.get(b.rng.nextInt(opts.size()));
@@ -683,7 +737,7 @@ public final class TurnEngine {
         List<Integer> made = new ArrayList<>();
         for (int k = 0; k < b.movesLeft; k++) {
             List<Integer> plain = new ArrayList<>();
-            for (int i = 0; i < b.n; i++) if (b.isPlainPiece(i) && b.clamp[i] == 0) plain.add(i);
+            for (int i = 0; i < b.n; i++) if (b.isPlainPiece(i) && b.clamp[i] == 0 && b.ice[i] == 0) plain.add(i);
             if (plain.isEmpty()) break;
             int i = plain.get(b.rng.nextInt(plain.size()));
             int pick = b.rng.nextInt(3);
@@ -700,7 +754,7 @@ public final class TurnEngine {
     /** Free reshuffle when no legal move exists. Pieces keep their identity and fly to new cells. */
     private void shuffle() {
         List<Integer> cells = new ArrayList<>();
-        for (int i = 0; i < b.n; i++) if (b.isPlainPiece(i) && b.clamp[i] == 0) cells.add(i);
+        for (int i = 0; i < b.n; i++) if (b.isPlainPiece(i) && b.clamp[i] == 0 && b.ice[i] == 0) cells.add(i);
         int m = cells.size();
         byte[] cols = new byte[m];
         int[] uids = new int[m];
@@ -762,8 +816,12 @@ public final class TurnEngine {
     private void add(Step s) {
         s.crateHit = stepCrateHit;
         s.clampBroken = stepClampBroken;
+        s.iceHit = stepIceHit;
+        s.magnetZapped = stepMagnetZapped;
         stepCrateHit = false;
         stepClampBroken = false;
+        stepIceHit = false;
+        stepMagnetZapped = false;
         if (!record) return;
         s.after = new Step.Snapshot(b);
         res.steps.add(s);

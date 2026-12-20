@@ -1,0 +1,22 @@
+{
+  "id": "bp-13",
+  "kind": "BLUEPRINT",
+  "index": 13,
+  "title": "Frost Crack",
+  "moves": 3,
+  "exactMoves": 3,
+  "colors": 4,
+  "seed": 569,
+  "baseCoins": 0,
+  "boNote": "Thin ice cracks from any match inside or right beside it.",
+  "tutorial": "One good match can melt two icy squares at once.",
+  "layout": ["GGBRRB", "RRYRYY", "GYGYBR", "RGYBYG", "BYRGRY", "RBBGBY"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "i.....", "......", "......", "......", "i..i.i"],
+  "refills": ["BGRYRBGGRYRGGR", "BYRRGYBGBBGBRY", "BGRBRGYBBGYBGY", "YRBYYGBRRRYYBY", "BYBRRYRBRGRRYR", "GGBBGGYYBYGRYY"],
+  "goals": [{
+      "type": "ICE"
+    }],
+  "witness": [[0, 13, 19, -1], [0, 21, 22, -1], [0, 21, 27, -1]],
+  "forgeStats": "first moves that win 4/11, noisy play wins 11%"
+}

@@ -15,25 +15,41 @@ import com.brickyard.app.ui.Ui;
 import com.brickyard.engine.model.Kinds;
 import com.brickyard.engine.model.Level;
 import com.brickyard.engine.profile.Progress;
+import com.brickyard.engine.rules.Step;
 import com.brickyard.engine.rules.TurnResult;
 
-/** End of a level. Wins show the coin maths; losses show how close he got, never "fail". */
+/** End of a level. Wins show the coin maths; losses show how close he got, Run Highlights, and Peek at Board. */
 public final class ResultScreen extends Screen implements GameView.Overlay {
     private final Level L;
     private final TurnResult r;
     private final double progress, prevBest;
     private final boolean won, together;
+    private final Step.Snapshot finalSnap;
+    private final BoardRenderer finalBr;
+    private final int powersBuilt, combosFired, obstaclesHit, maxCascade;
+    private boolean peekMode;
     private Progress.Reward reward;
     private int coins;
-    private final Button primary, secondary;
+    private final Button primary, secondary, peekBtn;
 
     public ResultScreen(final Game g, final Level L, TurnResult r, double progress, double prevBest, final boolean together) {
+        this(g, L, r, progress, prevBest, together, null, null, 0, 0, 0, 0);
+    }
+
+    public ResultScreen(final Game g, final Level L, TurnResult r, double progress, double prevBest, final boolean together,
+                        Step.Snapshot finalSnap, BoardRenderer finalBr, int powersBuilt, int combosFired, int obstaclesHit, int maxCascade) {
         super(g);
         this.L = L;
         this.r = r;
         this.progress = progress;
         this.prevBest = prevBest;
         this.together = together;
+        this.finalSnap = finalSnap;
+        this.finalBr = finalBr;
+        this.powersBuilt = powersBuilt;
+        this.combosFired = combosFired;
+        this.obstaclesHit = obstaclesHit;
+        this.maxCascade = maxCascade;
         won = r.status == TurnResult.Status.WON;
         if (won) {
             if (L.kind == Level.Kind.STORY) {
@@ -71,8 +87,16 @@ public final class ResultScreen extends Screen implements GameView.Overlay {
                 else g.home();
             }
         });
+        peekBtn = new Button("Peek Board", 0xFF7FDBFF, new Runnable() {
+            @Override public void run() {
+                peekMode = !peekMode;
+                peekBtn.label = peekMode ? "Back to Card" : "Peek Board";
+            }
+        });
+        peekBtn.visible = !won && finalSnap != null && finalBr != null;
         buttons.add(primary);
         buttons.add(secondary);
+        buttons.add(peekBtn);
     }
 
     @Override
@@ -81,6 +105,7 @@ public final class ResultScreen extends Screen implements GameView.Overlay {
         float cx = vw / 2;
         primary.at(cx + 20, vh - 190, 320, 110);
         secondary.at(cx - 340, vh - 190, 320, 110);
+        peekBtn.at(vw - 260, 40, 220, 82);
     }
 
     public boolean won() { return won; }
@@ -99,11 +124,20 @@ public final class ResultScreen extends Screen implements GameView.Overlay {
 
     @Override
     public void draw(Canvas c) {
+        if (peekMode && finalSnap != null && finalBr != null) {
+            Draw.rrectGrad(c, 0, 0, vw, vh, 0, 0xFF3E5566, 0xFF283742, 0);
+            finalBr.drawBase(c, finalSnap, time);
+            finalBr.drawEntities(c, g.pieces, null, finalSnap, 1f, null, time, -1);
+            Ui.label(c, "Remaining board", 40, 74, 34, 0xFFFFFFFF, Paint.Align.LEFT);
+            peekBtn.draw(c);
+            return;
+        }
         c.drawRect(0, 0, vw, vh, Draw.fill(0x99000000));
         float l = vw / 2 - 520, t = 50, rgt = vw / 2 + 520, b = vh - 60;
         Ui.panel(c, l, t, rgt, b, Pal.PANEL);
         CharacterArt.draw(c, won ? CharacterArt.JUNO : CharacterArt.BO, l + 20, t + 60, 300, won ? 3 : 0, time);
         float x = l + 330;
+        String statsLine = "Built " + powersBuilt + " power-ups · " + combosFired + " combos · " + obstaclesHit + " obstacles · max ×" + Math.max(1, maxCascade) + " chain";
         if (won) {
             String title = L.isBlueprint() ? "Blueprint solved!" : L.kind == Level.Kind.TRACK_DAY ? "Round complete!" : "Level complete!";
             Ui.label(c, title, x, t + 90, 56, Pal.INK, Paint.Align.LEFT);
@@ -126,7 +160,9 @@ public final class ResultScreen extends Screen implements GameView.Overlay {
                 if (reward != null && !reward.firstTime) eq += ", half for a replay = " + coins;
             } else eq = coins > 0 ? "Blueprint reward: " + coins + " coins" : "Already solved before: no new reward";
             Ui.label(c, eq, x + 60, y, 32, Pal.INK, Paint.Align.LEFT);
-            y += 60;
+            y += 56;
+            Ui.label(c, statsLine, x, y, 22, 0xFF5A6D7E, Paint.Align.LEFT);
+            y += 42;
             if (reward != null && reward.tool >= 0) {
                 Ui.label(c, "New tool: " + Kinds.TOOL_NAMES[reward.tool] + " (costs no moves)", x, y, 30, Pal.TEAL, Paint.Align.LEFT);
                 y += 52;
@@ -150,10 +186,11 @@ public final class ResultScreen extends Screen implements GameView.Overlay {
                     : prevBest > 0 ? "Goals " + pct + "% done. Your best so far: " + best + "%" : "Goals " + pct + "% done on your first try.";
             Ui.label(c, msg, x, t + 160, 34, closest ? Pal.GREEN_OK : Pal.INK, Paint.Align.LEFT);
             Ui.bar(c, x, t + 190, rgt - 50, t + 240, (float) progress, closest ? Pal.GREEN_OK : 0xFFFF8A1F, (float) Math.max(prevBest, progress));
+            Ui.label(c, statsLine, x, t + 276, 23, 0xFF5A6D7E, Paint.Align.LEFT);
             int attempts = g.progress.attempts(L.id);
             String tip = Story.TRY_AGAIN[attempts % Story.TRY_AGAIN.length];
-            Ui.wrap(c, tip, x, t + 310, rgt - x - 50, 32, 0xFF5A4A36, Paint.Align.LEFT);
-            if (g.progress.hintAvailable(L.id)) Ui.label(c, "The hint bulb is switched on for this board.", x, t + 420, 28, Pal.TEAL, Paint.Align.LEFT);
+            Ui.wrap(c, tip, x, t + 324, rgt - x - 50, 32, 0xFF5A4A36, Paint.Align.LEFT);
+            if (g.progress.hintAvailable(L.id)) Ui.label(c, "The hint bulb is switched on for this board.", x, t + 430, 28, Pal.TEAL, Paint.Align.LEFT);
         }
         drawButtons(c);
     }

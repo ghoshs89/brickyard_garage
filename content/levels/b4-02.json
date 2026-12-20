@@ -1,0 +1,43 @@
+{
+ "id": "b4-02",
+ "kind": "STORY",
+ "bay": 4,
+ "index": 47,
+ "title": "Deep Freeze",
+ "difficulty": "WARMUP",
+ "moves": 14,
+ "colors": 5,
+ "seed": 2739,
+ "baseCoins": 12,
+ "layout": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "..jjjj..",
+  "..jjjj..",
+  ".iiiiii.",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "ICE"
+  },
+  {
+   "type": "COLOR",
+   "color": "BLUE",
+   "count": 40
+  }
+ ],
+ "tutorial": "Thick Frost Ice has 2 layers. Match next to it twice to melt it clean."
+}

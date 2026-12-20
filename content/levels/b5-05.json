@@ -1,0 +1,40 @@
+{
+ "id": "b5-05",
+ "kind": "STORY",
+ "bay": 5,
+ "index": 65,
+ "title": "Polarity Polish",
+ "difficulty": "WARMUP",
+ "moves": 7,
+ "colors": 5,
+ "seed": 3405,
+ "baseCoins": 14,
+ "layout": [
+  "........",
+  "........",
+  "........",
+  "..m..m..",
+  "..m..m..",
+  "........",
+  "........",
+  "........"
+ ],
+ "floor": [
+  "........",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "MAGNET"
+  },
+  {
+   "type": "RUST"
+  }
+ ]
+}

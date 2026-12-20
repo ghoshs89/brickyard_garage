@@ -1,0 +1,22 @@
+{
+  "id": "bp-15",
+  "kind": "BLUEPRINT",
+  "index": 15,
+  "title": "Glacier Clear",
+  "moves": 4,
+  "exactMoves": 4,
+  "colors": 4,
+  "seed": 34009,
+  "baseCoins": 0,
+  "boNote": "Four moves, five icy bricks. Watch the refill queue!",
+  "tutorial": "Use incoming drops to trigger free cracks.",
+  "layout": ["RRYGGY", "BYYRGB", "RRBBYY", "RGGYBG", "YYGRRG", "BRBRBY"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", ".....i", "...ii.", "......", ".....i", "....i."],
+  "refills": ["RRYYRYBBBRRRBG", "RGRBBRRGYRGBRG", "RRGBYBYRBRGYGB", "RBRRYBYYRYGYRR", "GBGGGGYYYBGGRB", "RGYBGGBGBGRBBR"],
+  "goals": [{
+      "type": "ICE"
+    }],
+  "witness": [[0, 0, 6, -1], [0, 0, 1, -1], [0, 7, 8, -1], [0, 20, 26, -1]],
+  "forgeStats": "first moves that win 1/1, noisy play wins 18%"
+}

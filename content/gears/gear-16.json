@@ -1,0 +1,40 @@
+{
+ "id": "gear-16",
+ "index": 16,
+ "bay": 5,
+ "title": "Counter Ratchet",
+ "prompt": "Spin the CCW ratchet hoist without jamming it.",
+ "lesson": "The motor turns CW. An even number of gears in between keeps the flip going to CCW!",
+ "boNote": "Listen for the click \u2014 if the arrow matches, it runs smooth as butter.",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 16,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "teeth": 16,
+   "role": "output",
+   "wantDir": "CCW",
+   "label": "Hoist",
+   "ratchet": "CCW"
+  }
+ ],
+ "tray": [
+  2,
+  2,
+  1
+ ],
+ "maxPlace": 2,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 24,
+ "hintConcept": "Place two 16T gears in a row across the gap (at 7 and 11) so the chain flips CW -> CCW -> CW -> CCW!",
+  "witness": [[6, 5, 8, 0], [10, 5, 24, 0]]
+}

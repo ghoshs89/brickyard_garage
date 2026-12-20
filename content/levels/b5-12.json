@@ -1,0 +1,46 @@
+{
+ "id": "b5-12",
+ "kind": "STORY",
+ "bay": 5,
+ "index": 72,
+ "title": "Twin-Jet Reactor",
+ "difficulty": "CHALLENGE",
+ "moves": 10,
+ "colors": 5,
+ "seed": 3664,
+ "baseCoins": 14,
+ "layout": [
+  "........",
+  "........",
+  "..m..m..",
+  "...m....",
+  "....m...",
+  "..m..m..",
+  "........",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "..j..j..",
+  "........",
+  "........",
+  "........",
+  "........",
+  "..j..j..",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "MAGNET"
+  },
+  {
+   "type": "ICE"
+  },
+  {
+   "type": "COLOR",
+   "color": "GREEN",
+   "count": 40
+  }
+ ],
+ "boNote": "A thick frost ring around six live coils. Pop the center coils and let the zaps shatter the outer ice."
+}

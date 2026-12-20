@@ -44,7 +44,37 @@
   "b3-12",
   "b3-13",
   "b3-14",
-  "b3-15"
+  "b3-15",
+  "b4-01",
+  "b4-02",
+  "b4-03",
+  "b4-04",
+  "b4-05",
+  "b4-06",
+  "b4-07",
+  "b4-08",
+  "b4-09",
+  "b4-10",
+  "b4-11",
+  "b4-12",
+  "b4-13",
+  "b4-14",
+  "b4-15",
+  "b5-01",
+  "b5-02",
+  "b5-03",
+  "b5-04",
+  "b5-05",
+  "b5-06",
+  "b5-07",
+  "b5-08",
+  "b5-09",
+  "b5-10",
+  "b5-11",
+  "b5-12",
+  "b5-13",
+  "b5-14",
+  "b5-15"
  ],
  "levelsPerBay": 15,
  "blueprints": [
@@ -122,6 +152,80 @@
    "rewardCoins": 30,
    "rewardTool": "BROOM",
    "rewardPart": "apex-engine-2"
+  },
+  {
+   "id": "bp-13",
+   "unlockAfter": "b4-01",
+   "rewardCoins": 30,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "bp-14",
+   "unlockAfter": "b4-03",
+   "rewardCoins": 30,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "bp-15",
+   "unlockAfter": "b4-05",
+   "rewardCoins": 30,
+   "rewardTool": "BROOM"
+  },
+  {
+   "id": "bp-16",
+   "unlockAfter": "b4-07",
+   "rewardCoins": 35,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "bp-17",
+   "unlockAfter": "b4-10",
+   "rewardCoins": 35,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "bp-18",
+   "unlockAfter": "b4-13",
+   "rewardCoins": 35,
+   "rewardTool": "BROOM",
+   "rewardPart": "titan-engine-2"
+  },
+  {
+   "id": "bp-19",
+   "unlockAfter": "b5-01",
+   "rewardCoins": 35,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "bp-20",
+   "unlockAfter": "b5-03",
+   "rewardCoins": 40,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "bp-21",
+   "unlockAfter": "b5-06",
+   "rewardCoins": 40,
+   "rewardTool": "BROOM"
+  },
+  {
+   "id": "bp-22",
+   "unlockAfter": "b5-09",
+   "rewardCoins": 40,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "bp-23",
+   "unlockAfter": "b5-12",
+   "rewardCoins": 40,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "bp-24",
+   "unlockAfter": "b5-14",
+   "rewardCoins": 45,
+   "rewardTool": "BROOM",
+   "rewardPart": "volt-engine-2"
   }
  ],
  "gears": [
@@ -181,6 +285,130 @@
    "rewardCoins": 15,
    "rewardTool": "BROOM",
    "rewardPart": "apex-utility-2"
+  },
+  {
+   "id": "gear-10",
+   "unlockRepair": "b4-r1",
+   "rewardCoins": 20,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "gear-11",
+   "unlockRepair": "b4-r2",
+   "rewardCoins": 20,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "gear-12",
+   "unlockRepair": "b4-r3",
+   "rewardCoins": 20,
+   "rewardTool": "BROOM"
+  },
+  {
+   "id": "gear-13",
+   "unlockRepair": "b4-r4",
+   "rewardCoins": 20,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "gear-14",
+   "unlockRepair": "b4-r5",
+   "rewardCoins": 20,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "gear-15",
+   "unlockRepair": "b4-r5",
+   "rewardCoins": 20,
+   "rewardTool": "BROOM",
+   "rewardPart": "titan-utility-2"
+  },
+  {
+   "id": "gear-16",
+   "unlockRepair": "b5-r1",
+   "rewardCoins": 20,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "gear-17",
+   "unlockRepair": "b5-r2",
+   "rewardCoins": 20,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "gear-18",
+   "unlockRepair": "b5-r3",
+   "rewardCoins": 20,
+   "rewardTool": "BROOM"
+  },
+  {
+   "id": "gear-19",
+   "unlockRepair": "b5-r4",
+   "rewardCoins": 20,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "gear-20",
+   "unlockRepair": "b5-r5",
+   "rewardCoins": 20,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "gear-21",
+   "unlockRepair": "b5-r5",
+   "rewardCoins": 20,
+   "rewardTool": "BROOM",
+   "rewardPart": "volt-utility-2"
+  }
+ ],
+ "contraptions": [
+  {
+   "id": "contraption-01",
+   "unlockAfter": "b1-05",
+   "rewardCoins": 20,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "contraption-02",
+   "unlockAfter": "b1-11",
+   "rewardCoins": 22,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "contraption-03",
+   "unlockAfter": "b2-03",
+   "rewardCoins": 24,
+   "rewardTool": "BROOM"
+  },
+  {
+   "id": "contraption-04",
+   "unlockAfter": "b2-10",
+   "rewardCoins": 26,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "contraption-05",
+   "unlockAfter": "b3-03",
+   "rewardCoins": 28,
+   "rewardTool": "CLAW"
+  },
+  {
+   "id": "contraption-06",
+   "unlockAfter": "b3-11",
+   "rewardCoins": 30,
+   "rewardTool": "BROOM"
+  },
+  {
+   "id": "contraption-07",
+   "unlockAfter": "b4-04",
+   "rewardCoins": 32,
+   "rewardTool": "WRENCH"
+  },
+  {
+   "id": "contraption-08",
+   "unlockAfter": "b5-02",
+   "rewardCoins": 34,
+   "rewardTool": "CLAW"
   }
  ],
  "trackDayUnlock": "b3-r5"

@@ -169,6 +169,7 @@ final class BoardRenderer {
         else if (e == Kinds.CRATE) b = art.crate(Math.max(1, s.layers[i]));
         else if (e == Kinds.OIL) b = art.oil();
         else if (e == Kinds.PART) b = art.part();
+        else if (e == Kinds.MAGNET) b = art.magnet(Math.max(1, s.layers[i]));
         else return;
         float h = tile * 0.92f * scale / 2;
         float wob = s.power[i] != Kinds.NONE && e == Kinds.PIECE ? (float) Math.sin(t * 5 + i) * tile * 0.03f : 0;
@@ -182,6 +183,10 @@ final class BoardRenderer {
         if (s.clamp[i] > 0) {
             dst.set(x - tile * 0.48f, y - tile * 0.48f, x + tile * 0.48f, y + tile * 0.48f);
             c.drawBitmap(art.clamp(s.clamp[i]), null, dst, bmp);
+        }
+        if (s.ice != null && i < s.ice.length && s.ice[i] > 0) {
+            dst.set(x - tile * 0.49f, y - tile * 0.49f, x + tile * 0.49f, y + tile * 0.49f);
+            c.drawBitmap(art.ice(s.ice[i]), null, dst, bmp);
         }
     }
 

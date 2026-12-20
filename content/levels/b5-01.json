@@ -1,0 +1,33 @@
+{
+ "id": "b5-01",
+ "kind": "STORY",
+ "bay": 5,
+ "index": 61,
+ "title": "Magnet Coils",
+ "difficulty": "WARMUP",
+ "moves": 12,
+ "colors": 5,
+ "seed": 3257,
+ "baseCoins": 14,
+ "layout": [
+  "........",
+  "........",
+  "........",
+  "..m..m..",
+  "...mm...",
+  "........",
+  "........",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "MAGNET"
+  },
+  {
+   "type": "COLOR",
+   "color": "BLUE",
+   "count": 42
+  }
+ ],
+ "tutorial": "Magnet Coils take 2 hits. When one breaks, it fires a 4-way cross zap around it!"
+}

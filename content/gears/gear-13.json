@@ -1,0 +1,49 @@
+{
+ "id": "gear-13",
+ "index": 13,
+ "bay": 4,
+ "title": "Quarter Torque",
+ "prompt": "Slow the crane drum down to ONE QUARTER (0.25x) motor speed for heavy lifts.",
+ "lesson": "8T->16T halves speed (0.5x). Stack another 8T->16T stage on Layer 1 for 0.5 x 0.5 = 0.25x!",
+ "boNote": "Four turns of the motor for one mighty turn of the crane drum.",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 8,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "teeth": 16,
+   "role": "fixed",
+   "label": "Stage 1"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "teeth": 16,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 0.25,
+   "label": "Crane drum",
+   "layer": 1
+  }
+ ],
+ "tray": [
+  2,
+  1,
+  0
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 22,
+ "allowStack": true,
+ "hintConcept": "Put an 8T gear on Layer 1 over Stage 1 to halve speed a second time.",
+ "witness": [[6, 5, 8, 1]]
+}

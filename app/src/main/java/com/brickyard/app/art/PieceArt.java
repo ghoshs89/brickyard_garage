@@ -33,6 +33,8 @@ public final class PieceArt {
     public Bitmap oil() { return get("oil"); }
     public Bitmap part() { return get("part"); }
     public Bitmap clamp(int layers) { return get("k" + layers); }
+    public Bitmap ice(int layers) { return get("i" + layers); }
+    public Bitmap magnet(int layers) { return get("m" + layers); }
 
     private Bitmap get(String key) {
         Bitmap b = cache.get(key);
@@ -47,6 +49,8 @@ public final class PieceArt {
             else if (k == 'u') drawPower(c, Integer.parseInt(key.substring(1)));
             else if (k == 'c') drawCrate(c, Integer.parseInt(key.substring(1)));
             else if (k == 'k') drawClamp(c, Integer.parseInt(key.substring(1)));
+            else if (k == 'i') drawIce(c, Integer.parseInt(key.substring(1)));
+            else if (k == 'm') drawMagnet(c, Integer.parseInt(key.substring(1)));
             cache.put(key, b);
         }
         return b;
@@ -226,6 +230,52 @@ public final class PieceArt {
         if (layers >= 2) {
             Draw.rrect(c, 14, 44, 30, 56, 3, Pal.STEEL, 2);
             Draw.rrect(c, 70, 44, 86, 56, 3, Pal.STEEL, 2);
+        }
+    }
+
+    public static void drawIce(Canvas c, int layers) {
+        int fill = layers >= 2 ? 0xAA9CE3FF : 0x70C8F2FF;
+        int rim = layers >= 2 ? 0xFF3E95C9 : 0xFF8CD3F5;
+        Draw.rrect(c, 3, 3, 97, 97, 14, fill, 0);
+        c.drawRoundRect(new RectF(5, 5, 95, 95), 14, 14, Draw.line(rim, layers >= 2 ? 6 : 4));
+        // specular ice glints
+        c.drawLine(14, 28, 30, 12, Draw.line(0xDDFFFFFF, 6));
+        c.drawLine(16, 44, 46, 14, Draw.line(0x99FFFFFF, 4));
+        c.drawLine(64, 86, 86, 64, Draw.line(0xAAFFFFFF, 4));
+        if (layers >= 2) {
+            // heavy double-frost cross-glint + corner pips
+            Draw.circle(c, 22, 80, 6, 0xFFEAF8FF, 2);
+            Draw.circle(c, 38, 80, 6, 0xFFEAF8FF, 2);
+        } else {
+            // single layer crack hint
+            c.drawLine(40, 26, 54, 48, Draw.line(0xCCFFFFFF, 3));
+            c.drawLine(54, 48, 44, 68, Draw.line(0xCCFFFFFF, 3));
+        }
+    }
+
+    public static void drawMagnet(Canvas c, int layers) {
+        float o = 3.2f;
+        // steel core housing
+        Draw.rrectGrad(c, 10, 12, 90, 88, 12, 0xFF5D6B78, 0xFF353E47, o);
+        // energized copper/cyan coil bands
+        int band = layers >= 2 ? 0xFFFF8A1F : 0xFF34D1FF;
+        Draw.rrect(c, 18, 28, 82, 42, 4, band, 2.5f);
+        Draw.rrect(c, 18, 56, 82, 70, 4, band, 2.5f);
+        // glowing zap core
+        Draw.circle(c, 50, 50, 16, layers >= 2 ? 0xFF2B3440 : 0xFF0E3852, 3);
+        Draw.circle(c, 50, 50, 9, layers >= 2 ? 0xFF7FDBFF : 0xFFFFFFFF, 0);
+        // 4-way cross zap arrows hinting at blast on clear
+        int arrowCol = layers >= 2 ? 0xFF9EEBFF : 0xFFFFFFFF;
+        c.drawLine(50, 18, 50, 28, Draw.line(arrowCol, 4));
+        c.drawLine(50, 72, 50, 82, Draw.line(arrowCol, 4));
+        c.drawLine(18, 50, 28, 50, Draw.line(arrowCol, 4));
+        c.drawLine(72, 50, 82, 50, Draw.line(arrowCol, 4));
+        // pips for remaining hits
+        if (layers >= 2) {
+            Draw.stud(c, 35, 22, 7, 0xFFFFD23F);
+            Draw.stud(c, 65, 22, 7, 0xFFFFD23F);
+        } else {
+            Draw.stud(c, 50, 22, 7, 0xFF7FDBFF);
         }
     }
 }

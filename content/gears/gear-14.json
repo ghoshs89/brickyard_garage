@@ -1,0 +1,49 @@
+{
+ "id": "gear-14",
+ "index": 14,
+ "bay": 4,
+ "title": "Sixth Torque",
+ "prompt": "Reduce speed to 1/6x (~0.17x) to haul the Titan's dump bed.",
+ "lesson": "8T->24T makes 1/3x. Stack an 8T on Layer 1 driving 16T (1/2x) to get 1/6x torque.",
+ "boNote": "That's real gearbox engineering \u2014 slow enough to lift a mountain.",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 8,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "teeth": 24,
+   "role": "fixed",
+   "label": "Stage 1"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "teeth": 16,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 0.1666667,
+   "label": "Bed ram",
+   "layer": 1
+  }
+ ],
+ "tray": [
+  2,
+  1,
+  1
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 22,
+ "allowStack": true,
+ "hintConcept": "Stack an 8T gear on Layer 1 at Stage 1.",
+ "witness": [[7, 5, 8, 1]]
+}

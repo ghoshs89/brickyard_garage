@@ -1,0 +1,22 @@
+{
+ "id": "contraption-05",
+ "index": 5,
+ "bay": 3,
+ "title": "Switch and Gate",
+ "prompt": "Steer the heavy ball onto Plate 1 so the right-hand gate opens.",
+ "lesson": "Check which chute leads to the pressure plate before pulling pins.",
+ "boNote": "A switch can send heavy weight right where you need it.",
+ "hintConcept": "Flip the switch toward plate 1, then pull both pins.",
+ "rewardCoins": 26,
+ "rewardTool": "CLAW",
+ "grid": [
+  "##H.#S#",
+  "##P.#P#",
+  "#.R.#.#",
+  "#X.1#a#",
+  "###B#B#",
+  "#######"
+ ],
+ "witnessPins": [9, 12],
+ "witnessSwitches": []
+}

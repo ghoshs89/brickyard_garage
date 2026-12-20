@@ -1,0 +1,22 @@
+{
+  "id": "bp-21",
+  "kind": "BLUEPRINT",
+  "index": 21,
+  "title": "Cross-Zap Study",
+  "moves": 3,
+  "exactMoves": 3,
+  "colors": 4,
+  "seed": 208,
+  "baseCoins": 0,
+  "boNote": "Three Magnet Coils, three moves. One wrong move wastes a zap.",
+  "tutorial": "Check which coil triggers a cascade first.",
+  "layout": ["GYRBRa", "RRGvRY", "YmBYBB", "GRYmRY", "RBYYGG", "YGBGYm"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "......", "......", "......", "......", "......"],
+  "refills": ["RYYBYYRBGGBBBB", "YBYYRBYRGGRBRY", "BGRBGGYGBBRBGG", "YRYRYGBBGGYGBG", "BRYBYBGYGGBRBY", "BGRGYBBBRRGYGR"],
+  "goals": [{
+      "type": "MAGNET"
+    }],
+  "witness": [[0, 2, 8, -1], [0, 8, 9, -1], [0, 3, 4, -1]],
+  "forgeStats": "first moves that win 7/19, noisy play wins 19%"
+}

@@ -1,0 +1,85 @@
+{
+ "id": "b4-12",
+ "kind": "STORY",
+ "bay": 4,
+ "index": 57,
+ "title": "Split Quarry",
+ "difficulty": "CHALLENGE",
+ "moves": 14,
+ "colors": 5,
+ "seed": 3109,
+ "baseCoins": 12,
+ "layout": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "........",
+  ".j....j.",
+  ".j....j.",
+  ".j....j.",
+  "........",
+  "........",
+  "........"
+ ],
+ "walls": [
+  {
+   "r": 0,
+   "c": 3,
+   "side": "right"
+  },
+  {
+   "r": 1,
+   "c": 3,
+   "side": "right"
+  },
+  {
+   "r": 2,
+   "c": 3,
+   "side": "right"
+  },
+  {
+   "r": 3,
+   "c": 3,
+   "side": "right"
+  },
+  {
+   "r": 4,
+   "c": 3,
+   "side": "right"
+  },
+  {
+   "r": 5,
+   "c": 3,
+   "side": "right"
+  },
+  {
+   "r": 6,
+   "c": 3,
+   "side": "right"
+  },
+  {
+   "r": 7,
+   "c": 3,
+   "side": "right"
+  }
+ ],
+ "goals": [
+  {
+   "type": "ICE"
+  },
+  {
+   "type": "COLOR",
+   "color": "BLUE",
+   "count": 50
+  }
+ ],
+ "boNote": "Ice down each side of the steel wall. Pick one side, clear it fast, then tackle the other."
+}

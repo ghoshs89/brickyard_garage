@@ -3,6 +3,7 @@ package com.brickyard.app.game;
 import android.content.res.AssetManager;
 
 import com.brickyard.engine.cars.GarageCatalog;
+import com.brickyard.engine.contraptions.ContraptionPuzzle;
 import com.brickyard.engine.gears.GearPuzzle;
 import com.brickyard.engine.model.Level;
 import com.brickyard.engine.profile.Campaign;
@@ -18,6 +19,7 @@ import java.util.Map;
 public final class ContentStore {
     public final Map<String, Level> levels = new LinkedHashMap<>();
     public final Map<String, GearPuzzle> gears = new LinkedHashMap<>();
+    public final Map<String, ContraptionPuzzle> contraptions = new LinkedHashMap<>();
     public final Campaign campaign;
     public final GarageCatalog garage;
 
@@ -36,6 +38,12 @@ public final class ContentStore {
             if (!f.endsWith(".json")) continue;
             GearPuzzle p = GearPuzzle.parse(read(am, "gears/" + f));
             gears.put(p.id, p);
+        }
+        String[] cf = am.list("contraptions");
+        if (cf != null) for (String f : cf) {
+            if (!f.endsWith(".json")) continue;
+            ContraptionPuzzle cp = ContraptionPuzzle.parse(read(am, "contraptions/" + f));
+            contraptions.put(cp.id, cp);
         }
         campaign = Campaign.parse(read(am, "campaign.json"));
         garage = GarageCatalog.parse(read(am, "garage.json"));

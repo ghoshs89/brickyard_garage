@@ -1,0 +1,41 @@
+{
+ "id": "b5-04",
+ "kind": "STORY",
+ "bay": 5,
+ "index": 64,
+ "title": "Ice Coil Grid",
+ "difficulty": "CHALLENGE",
+ "moves": 7,
+ "colors": 5,
+ "seed": 3368,
+ "baseCoins": 14,
+ "layout": [
+  "........",
+  "........",
+  ".m....m.",
+  "...mm...",
+  "........",
+  ".m....m.",
+  "........",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "..jjjj..",
+  "........",
+  ".jjjjjj.",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "MAGNET"
+  },
+  {
+   "type": "ICE"
+  }
+ ],
+ "boNote": "Breaking a Magnet Coil cracks any Frost Ice beside it. Use the coils like wrenches!"
+}

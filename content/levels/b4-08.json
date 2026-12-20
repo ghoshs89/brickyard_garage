@@ -1,0 +1,51 @@
+{
+ "id": "b4-08",
+ "kind": "STORY",
+ "bay": 4,
+ "index": 53,
+ "title": "Frost and Rust",
+ "difficulty": "CHALLENGE",
+ "moves": 7,
+ "colors": 5,
+ "seed": 2961,
+ "baseCoins": 12,
+ "layout": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "floor": [
+  "........",
+  "........",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  ".rrrrrr.",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "..jjjj..",
+  "..jjjj..",
+  "........",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "ICE"
+  },
+  {
+   "type": "RUST"
+  }
+ ],
+ "boNote": "Frost locks the bricks above the rust. Melt the ice first, then polish underneath."
+}

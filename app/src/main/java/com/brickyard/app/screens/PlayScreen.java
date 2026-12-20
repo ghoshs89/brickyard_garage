@@ -54,6 +54,9 @@ public final class PlayScreen extends Screen {
     private int suggestCell = -1;
     private float suggestT;
     private Action hint;
+    private int hintFocusCell = -1;
+    private int bpHintTier = 0;
+    private String bpHintMsg = "";
     private float hintT;
 
     // feedback
@@ -61,10 +64,11 @@ public final class PlayScreen extends Screen {
     private final List<String> popupText = new ArrayList<>();
     private float bannerT = 3;
 
-    private final Button back, manualBtn, hintBtn, suggestBtn, undoBtn;
+    private final Button back, manualBtn, fastBtn, hintBtn, suggestBtn, undoBtn;
     private final Button[] toolBtns = new Button[3];
     private final double bestBefore;
-    private final List<Board> undoStack = new ArrayList<>();           // Blueprint 1-move undo history
+    private final List<Board> undoStack = new ArrayList<>();           // Blueprint unlimited undo / Story 1-move rewind
+    private int storyRewindsLeft = 1;
     private final Map<Integer, Integer> powerOwner = new HashMap<>();  // Together Mode: power-up uid -> player index
     private boolean teamComboTriggered;
 
@@ -82,12 +86,21 @@ public final class PlayScreen extends Screen {
         back.icon = new Button.Icon() { @Override public void draw(Canvas c, float x, float y, float s) { arrowLeft(c, x, y, s); } };
         manualBtn = new Button("?", 0xFFE8C89A, new Runnable() { @Override public void run() { g.push(new ManualScreen(g)); } });
         manualBtn.textSize = 36;
+        fastBtn = new Button(g.profile.fastAnim ? "1.6×" : "1×", g.profile.fastAnim ? 0xFF7FDBFF : 0xFFE8C89A, new Runnable() {
+            @Override public void run() {
+                g.toggleFastAnim();
+                fastBtn.label = g.profile.fastAnim ? "1.6×" : "1×";
+                fastBtn.color = g.profile.fastAnim ? 0xFF7FDBFF : 0xFFE8C89A;
+            }
+        });
+        fastBtn.textSize = 24;
         hintBtn = new Button("Hint", 0xFFFFE066, new Runnable() { @Override public void run() { showHint(); } });
         hintBtn.icon = new Button.Icon() { @Override public void draw(Canvas c, float x, float y, float s) { bulb(c, x, y, s); } };
         suggestBtn = new Button("Suggest", 0xFF9FD3E8, new Runnable() { @Override public void run() { suggestMode = !suggestMode; suggestCell = -1; } });
-        undoBtn = new Button("Undo", 0xFFFF8A1F, new Runnable() { @Override public void run() { undoMove(); } });
+        undoBtn = new Button(L.isBlueprint() ? "Undo" : "Rewind", 0xFFFF8A1F, new Runnable() { @Override public void run() { undoMove(); } });
         buttons.add(back);
         buttons.add(manualBtn);
+        buttons.add(fastBtn);
         buttons.add(hintBtn);
         buttons.add(suggestBtn);
         buttons.add(undoBtn);
@@ -118,11 +131,12 @@ public final class PlayScreen extends Screen {
         br.layout(Math.max(40, x0), y0, tile);
         g.pieces.setTilePixels(Math.round(tile * g.scale));
         float px = vw - 470;
-        back.at(px + 336, 40, 104, 84);
-        manualBtn.at(px + 240, 40, 84, 84);
+        back.at(px + 344, 40, 96, 78);
+        manualBtn.at(px + 258, 40, 76, 78);
+        fastBtn.at(px + 168, 40, 80, 78);
         hintBtn.at(px, vh - 130, 200, 96);
         suggestBtn.at(px + 220, vh - 130, 210, 96);
-        undoBtn.at(px, vh - 246, 200, 92);
+        undoBtn.at(px, vh - 350, 210, 84);
         for (int k = 0; k < 3; k++) toolBtns[k].at(px + k * 145, vh - 250, 130, 100);
     }
 
@@ -131,13 +145,16 @@ public final class PlayScreen extends Screen {
     @Override
     public void update(float dt) {
         super.update(dt);
-        boolean canHint = !L.isBlueprint() || g.progress.attempts(L.id) >= 3;
+        boolean canHint = !L.isBlueprint() || g.progress.attempts(L.id) >= 1;
         hintBtn.visible = g.progress.hintAvailable(L.id) && canHint && !busy();
+        hintBtn.label = L.isBlueprint() ? (bpHintTier == 0 ? "Nudge" : bpHintTier == 1 ? "Clue" : "Step") : "Hint";
         suggestBtn.visible = together && !busy();
         suggestBtn.label = suggestMode ? "Pointing..." : "Suggest";
-        undoBtn.visible = L.isBlueprint();
-        undoBtn.enabled = !undoStack.isEmpty() && !busy();
+        undoBtn.visible = L.isBlueprint() || storyRewindsLeft > 0;
+        undoBtn.label = L.isBlueprint() ? "Undo" : "Rewind (" + storyRewindsLeft + ")";
+        undoBtn.enabled = !undoStack.isEmpty() && (L.isBlueprint() || storyRewindsLeft > 0) && !busy();
         manualBtn.enabled = !busy();
+        fastBtn.enabled = true;
         for (int k = 0; k < 3; k++) {
             toolBtns[k].visible = !L.isBlueprint() && board.tools[k] > 0;
             toolBtns[k].badge = String.valueOf(board.tools[k]);
@@ -196,17 +213,23 @@ public final class PlayScreen extends Screen {
             case DEADLOCK_SHUFFLE: stepDur = 0.6f; g.audio.play("hiss"); popup("No moves left: free shuffle!", vw / 2 - 200, vh / 2); break;
             case VICTORY_LAP: stepDur = 0.7f; g.audio.play("win"); break;
             case TOOL_USE: stepDur = 0.28f; g.audio.play(s.kind == Kinds.TOOL_WRENCH ? "ratchet" : s.kind == Kinds.TOOL_CLAW ? "whirr" : "hiss"); break;
+            case MAGNET_ZAP: stepDur = 0.34f; g.audio.play("magnet"); break;
             default: stepDur = 0.2f;
         }
         if (s.crateHit) g.audio.play("crate", 0.75f, 1f);
         if (s.clampBroken) g.audio.play("unclamp", 0.75f, 1f);
+        if (s.iceHit) g.audio.play("ice", 0.8f, 1.05f);
+        if (s.magnetZapped) g.audio.play("magnet", 0.85f, 1.1f);
     }
 
     private void play(Action a) {
         if (busy()) return;
         hint = null;
+        hintFocusCell = -1;
+        bpHintTier = 0;
+        bpHintMsg = "";
         selected = -1;
-        Board beforeCopy = L.isBlueprint() ? board.copy() : null;
+        Board beforeCopy = (L.isBlueprint() || storyRewindsLeft > 0) ? board.copy() : null;
         teamComboTriggered = false;
         if (together) {
             int checkA = a.a, checkB = a.b;
@@ -221,7 +244,10 @@ public final class PlayScreen extends Screen {
         }
         TurnResult r = TurnEngine.play(board, a, true);
         if (r.status == TurnResult.Status.INVALID) { g.audio.play("bounce"); return; }
-        if (beforeCopy != null && !r.bounced) undoStack.add(beforeCopy);
+        if (beforeCopy != null && !r.bounced) {
+            if (!L.isBlueprint() && undoStack.size() >= 1) undoStack.remove(0);
+            undoStack.add(beforeCopy);
+        }
         if (together) {
             for (Step st : r.steps) {
                 if (st.type == Step.Type.POWERUP_SPAWN && st.a >= 0 && st.after != null) {
@@ -243,24 +269,34 @@ public final class PlayScreen extends Screen {
 
     private void undoMove() {
         if (busy() || undoStack.isEmpty()) return;
+        if (!L.isBlueprint() && storyRewindsLeft <= 0) return;
         Board restore = undoStack.remove(undoStack.size() - 1);
+        if (!L.isBlueprint()) storyRewindsLeft--;
         System.arraycopy(restore.entity, 0, board.entity, 0, board.n);
         System.arraycopy(restore.color, 0, board.color, 0, board.n);
         System.arraycopy(restore.power, 0, board.power, 0, board.n);
         System.arraycopy(restore.layers, 0, board.layers, 0, board.n);
         System.arraycopy(restore.clamp, 0, board.clamp, 0, board.n);
+        System.arraycopy(restore.ice, 0, board.ice, 0, board.n);
         System.arraycopy(restore.floor, 0, board.floor, 0, board.n);
         System.arraycopy(restore.uid, 0, board.uid, 0, board.n);
         System.arraycopy(restore.refillPos, 0, board.refillPos, 0, board.cols);
         System.arraycopy(restore.collected, 0, board.collected, 0, board.collected.length);
         board.movesLeft = restore.movesLeft;
         board.movesUsed = restore.movesUsed;
+        board.powersBuilt = restore.powersBuilt;
+        board.combosFired = restore.combosFired;
+        board.obstaclesHit = restore.obstaclesHit;
+        board.maxCascade = restore.maxCascade;
         board.rng.setState(restore.rng.state());
         board.nextUid = restore.nextUid;
         board.partsSpawned = restore.partsSpawned;
         board.spawnsSinceLastPart = restore.spawnsSinceLastPart;
         shown = new Step.Snapshot(board);
         hint = null;
+        hintFocusCell = -1;
+        bpHintTier = 0;
+        bpHintMsg = "";
         selected = -1;
         if (together) { turnPlayer = 1 - turnPlayer; bannerT = 0; }
         g.audio.play("swap", 0.8f, 0.85f);
@@ -289,7 +325,8 @@ public final class PlayScreen extends Screen {
             double progress = board.progress();
             double prevBest = g.progress.recordAttempt(L.id, r.status == TurnResult.Status.WON ? 1.0 : progress);
             g.save();
-            final ResultScreen rs = new ResultScreen(g, L, r, progress, prevBest, together);
+            final ResultScreen rs = new ResultScreen(g, L, r, progress, prevBest, together,
+                    shown, br, board.powersBuilt, board.combosFired, board.obstaclesHit, board.maxCascade);
             pending = null;
             g.keepAwake(false);
             g.replace(rs);
@@ -402,14 +439,22 @@ public final class PlayScreen extends Screen {
     private void showHint() {
         if (busy()) return;
         if (L.isBlueprint()) {
-            hint = BlueprintHint.solveNext(board);
-            if (hint == null) {
+            bpHintTier = Math.min(3, bpHintTier + 1);
+            BlueprintHint.Clue clue = BlueprintHint.clue(board, bpHintTier);
+            if (clue.deadEnd) {
                 g.audio.play("bounce");
-                popup("No win left from here — tap Undo!", vw - 470, 500);
+                popup(clue.message, vw - 470, 500);
+                bpHintTier = 0;
                 return;
             }
+            hint = clue.action;
+            hintFocusCell = clue.focusCell;
+            bpHintMsg = clue.message;
+            popup(clue.message, Math.max(60, br.x0), br.y0 + br.tile * L.rows - 20);
         } else {
             hint = Hint.best(board);
+            hintFocusCell = -1;
+            bpHintMsg = "";
         }
         hintT = 0;
         g.audio.play("star", 0.4f, 1.5f);
@@ -424,7 +469,8 @@ public final class PlayScreen extends Screen {
 
     @Override
     public void draw(Canvas c) {
-        int bg = L.isBlueprint() ? 0xFF1F3B5C : L.bay == 2 ? 0xFF4F6B57 : L.bay == 3 ? 0xFF3E5566 : 0xFF7A4A38;
+        int bg = L.isBlueprint() ? 0xFF1F3B5C : L.bay == 2 ? 0xFF4F6B57 : L.bay == 3 ? 0xFF3E5566
+                : L.bay == 4 ? 0xFF4A535C : L.bay == 5 ? 0xFF1F2D46 : 0xFF7A4A38;
         Draw.rrectGrad(c, 0, 0, vw, vh, 0, Pal.lighter(bg, 0.15f), bg, 0);
         if (L.isBlueprint()) { // blueprint grid paper
             for (float x = 0; x < vw; x += 40) c.drawLine(x, 0, x, vh, Draw.line(0x22FFFFFF, 1.5f));
@@ -449,6 +495,8 @@ public final class PlayScreen extends Screen {
         if (hint != null && hintT < 6) {
             br.ring(c, hint.a, 0xFFFFE066, time, false);
             if (hint.b >= 0) br.ring(c, hint.b, 0xFFFFE066, time, false);
+        } else if (hintFocusCell >= 0 && hintT < 6) {
+            br.ring(c, hintFocusCell, 0xFF7FDBFF, time, true);
         }
         if (suggestCell >= 0 && suggestT < 8) {
             br.ring(c, suggestCell, 0xFF7FDBFF, time, true);
@@ -477,6 +525,7 @@ public final class PlayScreen extends Screen {
         System.arraycopy(s.power, 0, tmp.power, 0, s.power.length);
         System.arraycopy(s.uid, 0, tmp.uid, 0, s.uid.length);
         System.arraycopy(s.clamp, 0, tmp.clamp, 0, s.clamp.length);
+        if (s.ice != null) System.arraycopy(s.ice, 0, tmp.ice, 0, s.ice.length);
         System.arraycopy(s.layers, 0, tmp.layers, 0, s.layers.length);
         System.arraycopy(s.floor, 0, tmp.floor, 0, s.floor.length);
         int u = tmp.uid[a]; tmp.uid[a] = tmp.uid[b]; tmp.uid[b] = u;
@@ -526,6 +575,14 @@ public final class PlayScreen extends Screen {
             case PART_COLLECT:
                 for (int cell : s.cells) Draw.star(c, br.cx(cell), br.cy(cell) - br.tile * e, br.tile * 0.4f * (1 + e), Pal.alpha(Pal.GOLD, alpha + 30), 3);
                 break;
+            case MAGNET_ZAP:
+                float mx = br.cx(s.a), my = br.cy(s.a);
+                for (int cell : s.cells) {
+                    c.drawLine(mx, my, br.cx(cell), br.cy(cell), Draw.line(Pal.alpha(0xFF56E1FF, alpha), 12));
+                    c.drawLine(mx, my, br.cx(cell), br.cy(cell), Draw.line(Pal.alpha(0xFFFFFFFF, alpha), 5));
+                }
+                c.drawCircle(mx, my, br.tile * (0.35f + 0.7f * e), Draw.line(Pal.alpha(0xFF56E1FF, alpha), 8));
+                break;
             case VICTORY_LAP:
                 for (int k = 0; k < 12; k++) {
                     double a = k * Math.PI / 6 + time;
@@ -555,11 +612,11 @@ public final class PlayScreen extends Screen {
         float px = vw - 480, pw = 460;
         Ui.panel(c, px, 26, px + pw, 470, Pal.PANEL);
         float ts = 36;
-        while (Ui.width(L.title, ts) > 206 && ts > 18) ts -= 2;
+        while (Ui.width(L.title, ts) > 142 && ts > 18) ts -= 2;
         Ui.label(c, L.title, px + 24, 76, ts, Pal.INK, Paint.Align.LEFT);
         String sub = L.isBlueprint() ? "Blueprint · " + L.exactMoves + " moves" : L.kind == Level.Kind.TRACK_DAY ? "Track Day" : "Bay " + L.bay + (L.difficulty == Level.Difficulty.CHALLENGE ? " • Challenge" : "");
         float ss = 24;
-        while (Ui.width(sub, ss) > 206 && ss > 16) ss -= 1;
+        while (Ui.width(sub, ss) > 142 && ss > 16) ss -= 1;
         Ui.label(c, sub, px + 24, 112, ss, 0xFF8A6A40, Paint.Align.LEFT);
         // moves
         Draw.rrect(c, px + 24, 130, px + 180, 250, 20, s.movesLeft <= 3 ? 0xFFFFD6CF : 0xFFFFFFFF, 4);
@@ -580,7 +637,7 @@ public final class PlayScreen extends Screen {
         Ui.label(c, "Goal progress", px + 24, 300, 24, 0xFF8A8072, Paint.Align.LEFT);
         Ui.bar(c, px + 24, 314, px + pw - 24, 350, prog, Pal.GREEN_OK, (float) bestBefore);
         if (bestBefore > 0) Ui.label(c, "★ = your best so far", px + 24, 384, 22, Pal.GOLD_DARK, Paint.Align.LEFT);
-        if (L.isBlueprint()) Ui.wrap(c, "The pieces above each column fall in next, in that order.", px + 24, 412, pw - 48, 22, 0xFF2E4F7A, Paint.Align.LEFT);
+        if (L.isBlueprint()) Ui.wrap(c, bpHintMsg.isEmpty() ? "The pieces above each column fall in next, in that order." : bpHintMsg, px + 24, 412, pw - 48, 22, 0xFF2E4F7A, Paint.Align.LEFT);
         else if (!L.tutorial.isEmpty() && g.progress.attempts(L.id) < 2) Ui.wrap(c, L.tutorial, px + 24, 412, pw - 48, 22, 0xFF5A4A36, Paint.Align.LEFT);
     }
 

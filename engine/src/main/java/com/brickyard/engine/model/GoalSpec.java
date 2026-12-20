@@ -2,7 +2,7 @@ package com.brickyard.engine.model;
 
 /** A level goal as authored. count == ALL means "clear every one on the board". */
 public final class GoalSpec {
-    public enum Type { COLOR, CRATE, OIL, RUST, TRACK, PART, CLAMP }
+    public enum Type { COLOR, CRATE, OIL, RUST, TRACK, PART, CLAMP, ICE, MAGNET }
 
     public static final int ALL = -1;
 
@@ -25,6 +25,8 @@ public final class GoalSpec {
             case TRACK: return "Track Baseplates";
             case PART: return "Rare Car Parts";
             case CLAMP: return "Wheel Clamps";
+            case ICE: return "Frost Ice";
+            case MAGNET: return "Magnet Coils";
             default: return type.name();
         }
     }

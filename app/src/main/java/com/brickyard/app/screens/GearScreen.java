@@ -45,7 +45,11 @@ public final class GearScreen extends Screen {
     private boolean solvedShown;
     private boolean together;
     private int turnPlayer;
-    private final Button back, reset, beltBtn, duoBtn;
+    private int activeLayer;         // 0 = lower peg layer, 1 = upper compound stack layer
+    private int hintTier;
+    private int hintX = -1, hintY = -1, hintTeeth;
+    private String hintMsg = "";
+    private final Button back, reset, beltBtn, duoBtn, layerBtn, hintBtn;
     private final float[] phase = new float[48];
     private float motorAngle;
 
@@ -91,11 +95,32 @@ public final class GearScreen extends Screen {
             @Override public void run() { together = !together; turnPlayer = 0; }
         });
         duoBtn.textSize = 22;
+        layerBtn = new Button("Layer: 1", 0xFFE8C89A, new Runnable() {
+            @Override public void run() { activeLayer = 1 - activeLayer; }
+        });
+        layerBtn.textSize = 22;
+        hintBtn = new Button("Nudge", 0xFFFFE066, new Runnable() {
+            @Override public void run() { showHint(); }
+        });
+        hintBtn.textSize = 22;
         buttons.add(back);
         buttons.add(reset);
         buttons.add(beltBtn);
         buttons.add(duoBtn);
+        buttons.add(layerBtn);
+        buttons.add(hintBtn);
         simulate();
+    }
+
+    private void showHint() {
+        hintTier = Math.min(3, hintTier + 1);
+        GearPuzzle.HintClue clue = p.hint(placed, hintTier);
+        hintMsg = clue.message;
+        hintX = clue.x;
+        hintY = clue.y;
+        hintTeeth = clue.teeth;
+        if (clue.layer == 1 && p.allowStack) activeLayer = 1;
+        g.audio.play("star", 0.4f, 1.4f);
     }
 
     @Override
@@ -118,6 +143,8 @@ public final class GearScreen extends Screen {
         back.at(24, 20, 180, 78);
         duoBtn.at(vw - 410, 20, 185, 72);
         beltBtn.at(vw - 210, 20, 190, 72);
+        layerBtn.at(vw - 410, vh - 204, 190, 76);
+        hintBtn.at(vw - 206, vh - 204, 186, 76);
         reset.at(vw - 400, vh - 110, 200, 86);
     }
 
@@ -280,7 +307,7 @@ public final class GearScreen extends Screen {
     private Gear snapped() {
         int gx = Math.round((dragX - ox) / unit), gy = Math.round((dragY - oy) / unit);
         if (gx < 0 || gy < 0 || gx > p.w || gy > p.h) return null;
-        return new Gear(gx, gy, dragTeeth);
+        return new Gear(gx, gy, dragTeeth, p.allowStack ? activeLayer : 0, 0);
     }
 
     @Override
@@ -290,6 +317,11 @@ public final class GearScreen extends Screen {
         beltBtn.visible = sandbox && !g.talking();
         beltBtn.label = beltMode == 0 ? "Belt: Off" : beltMode == 1 ? "Straight Belt" : "Crossed Belt";
         beltBtn.color = beltMode == 0 ? 0xFFBDB6A8 : 0xFF7FDBFF;
+        layerBtn.visible = p.allowStack && !g.talking();
+        layerBtn.label = activeLayer == 0 ? "Base Layer" : "Stack Top!";
+        layerBtn.color = activeLayer == 1 ? 0xFF7FDBFF : 0xFFE8C89A;
+        hintBtn.visible = !sandbox && !g.talking();
+        hintBtn.label = hintTier == 0 ? "Nudge" : hintTier == 1 ? "Clue" : "Step";
         duoBtn.visible = !g.talking();
         duoBtn.label = together ? "Together: ON" : "Solo";
         duoBtn.color = together ? 0xFF2A9D8F : 0xFFE8C89A;
@@ -318,18 +350,26 @@ public final class GearScreen extends Screen {
         }
 
         List<Gear> all = p.all(placed);
-        // Highlight valid meshing pegs while dragging a gear (huge help on diagonal 3-4-5 puzzles!).
+        // Highlight valid meshing or coaxial stack pegs while dragging a gear.
         if (dragTeeth > 0) {
             int rad = dragTeeth / 8;
+            int lay = p.allowStack ? activeLayer : 0;
             for (int gx = rad; gx <= p.w - rad; gx++) {
                 for (int gy = rad; gy <= p.h - rad; gy++) {
-                    Gear cand = new Gear(gx, gy, dragTeeth);
+                    Gear cand = new Gear(gx, gy, dragTeeth, lay, 0);
                     if (!p.canPlace(placed, cand)) continue;
-                    boolean meshes = false;
-                    for (Gear ex : all) if (GearTrainSimulator.relation(ex, cand) == 1) { meshes = true; break; }
-                    if (meshes) Draw.circle(c, sx(gx), sy(gy), unit * 0.28f, 0x9934A853, 2);
+                    boolean ok = false;
+                    for (Gear ex : all) {
+                        int rel = GearTrainSimulator.relation(ex, cand);
+                        if (rel == 1 || rel == 2) { ok = true; break; }
+                    }
+                    if (ok) Draw.circle(c, sx(gx), sy(gy), unit * (lay == 1 ? 0.34f : 0.28f), lay == 1 ? 0xAA7FDBFF : 0x9934A853, 2);
                 }
             }
+        }
+        if (hintX >= 0 && hintY >= 0) {
+            float hr = (hintTeeth > 0 ? hintTeeth / 8f : 1.5f) * unit;
+            c.drawCircle(sx(hintX), sy(hintY), hr, Draw.line(0xFFFFE066, 8));
         }
 
         // belts
@@ -413,8 +453,13 @@ public final class GearScreen extends Screen {
             Ui.label(c, sandbox ? "∞" : ("× " + left), tx + 90, ty + 30, 28, left > 0 ? Pal.TEAL : 0xFF9A9284, Paint.Align.LEFT);
         }
         if (!g.talking()) {
-            if (sim.jammed) Ui.wrap(c, "Jammed! These gears are being pushed two ways at once. Tap a gear to remove it.", ox, vh - 56, vw - 520, 24, Pal.RED_BAD, Paint.Align.LEFT);
-            else if (solvedShown) Ui.wrap(c, "Solved! " + p.lesson, ox, vh - 56, vw - 520, 24, Pal.GREEN_OK, Paint.Align.LEFT);
+            if (sim.jammed) {
+                String jm = "ratchet".equals(sim.jamReason)
+                        ? "Ratchet locked! That gear must turn the arrow's way."
+                        : "Jammed! These gears are being pushed two ways at once. Tap a gear to remove it.";
+                Ui.wrap(c, jm, ox, vh - 56, vw - 520, 24, Pal.RED_BAD, Paint.Align.LEFT);
+            } else if (solvedShown) Ui.wrap(c, "Solved! " + p.lesson, ox, vh - 56, vw - 520, 24, Pal.GREEN_OK, Paint.Align.LEFT);
+            else if (!hintMsg.isEmpty()) Ui.wrap(c, hintMsg, ox, vh - 56, vw - 520, 23, Pal.TEAL, Paint.Align.LEFT);
             else if (sandbox) Ui.wrap(c, "Tip: tap any placed gear to remove it, or use Belt mode to connect two gears!", ox, vh - 56, vw - 520, 23, 0xFF5A4A36, Paint.Align.LEFT);
         }
         drawButtons(c);
@@ -426,6 +471,12 @@ public final class GearScreen extends Screen {
         float ph = idx < phase.length ? phase[idx] : 0;
         float a = ph + dir * spd * motorAngle;
         Draw.gear(c, sx(gg.x) + shake, sy(gg.y), gg.radius() * unit, gg.teeth, a, col, 3);
+        if (gg.layer == 1) c.drawCircle(sx(gg.x) + shake, sy(gg.y), gg.radius() * unit * 0.48f, Draw.line(0xFF7FDBFF, 4));
+        if (gg.ratchetDir != 0) {
+            float rx = sx(gg.x) + shake, ry = sy(gg.y) - gg.radius() * unit - 10;
+            Draw.rrect(c, rx - 30, ry - 18, rx + 30, ry + 8, 8, 0xFF2B2118, 2);
+            Ui.center(c, gg.ratchetDir == GearTrainSimulator.CW ? "↻only" : "↺only", rx, ry + 2, 14, 0xFFFFE066);
+        }
     }
 
     private void drawDirPill(Canvas c, float x, float y, int dir, double speed, boolean isMotor) {

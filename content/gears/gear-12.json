@@ -1,0 +1,49 @@
+{
+ "id": "gear-12",
+ "index": 12,
+ "bay": 4,
+ "title": "Stacked x9",
+ "prompt": "Build a 9x overdrive! Spin the turbine nine times faster than the motor.",
+ "lesson": "Two 24T->8T stages in a row: 3 x 3 = 9 times faster!",
+ "boNote": "Nine spins of the turbine for every single turn of the motor. Pure clockwork magic.",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 24,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "teeth": 8,
+   "role": "fixed",
+   "label": "Stage 1"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 9,
+   "label": "Turbine",
+   "layer": 1
+  }
+ ],
+ "tray": [
+  1,
+  1,
+  2
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 22,
+ "allowStack": true,
+ "hintConcept": "Stack a 24T gear on Layer 1 at Stage 1 so 3 x 3 reaches x9.",
+ "witness": [[7, 5, 24, 1]]
+}

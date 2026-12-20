@@ -1,0 +1,24 @@
+{
+  "id": "bp-18",
+  "kind": "BLUEPRINT",
+  "index": 18,
+  "title": "Titan Engine Blueprint",
+  "moves": 4,
+  "exactMoves": 4,
+  "colors": 4,
+  "seed": 13081,
+  "baseCoins": 0,
+  "boNote": "Frost and Magnet Coils together! Crack the ice with coil zaps.",
+  "tutorial": "A breaking coil cracks adjacent frost for free.",
+  "layout": ["BGYBGG", "BGGRRG", "RYBYRR", "RBBGGY", "mYYmYR", "BBRGBB"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "...i..", "......", "......", "......", "...i.."],
+  "refills": ["YBRGYBRRGRBGYR", "YYBBGGRGRYYGGB", "RRRGBRRBBBBBRB", "GYYYYBGRRGBBYB", "BGRRRGBGRBRGYG", "GBRGRGRBRBRBRB"],
+  "goals": [{
+      "type": "ICE"
+    }, {
+      "type": "MAGNET"
+    }],
+  "witness": [[0, 11, 17, -1], [0, 10, 16, -1], [0, 2, 3, -1], [0, 20, 26, -1]],
+  "forgeStats": "first moves that win 1/1, noisy play wins 8%"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "b5-13",
+ "kind": "STORY",
+ "bay": 5,
+ "index": 73,
+ "title": "Launch Prep",
+ "difficulty": "WARMUP",
+ "moves": 10,
+ "colors": 5,
+ "seed": 3701,
+ "baseCoins": 14,
+ "layout": [
+  "........",
+  "~......~",
+  "...mm...",
+  "........",
+  "........",
+  "...mm...",
+  "~......~",
+  "..2222.."
+ ],
+ "goals": [
+  {
+   "type": "MAGNET"
+  },
+  {
+   "type": "OIL"
+  },
+  {
+   "type": "CRATE"
+  }
+ ]
+}
