@@ -1,0 +1,22 @@
+{
+ "id": "contraption-08",
+ "index": 8,
+ "bay": 5,
+ "title": "Rocket Launch Rig",
+ "prompt": "Route the heavy iron core and steel ball past dual switches and traps into the buckets!",
+ "lesson": "Solve the heavy ball's route first, then align the steel ball's switches.",
+ "boNote": "Final contraption of the Brickyard \u2014 pure logic from top to bottom!",
+ "hintConcept": "Pull the pins above H and S, flip the left switch right for Plate 1, and flip the right switch left for B.",
+ "rewardCoins": 35,
+ "rewardTool": "CLAW",
+ "grid": [
+  "##H.#.S.#",
+  "##P.#.P.#",
+  "#.L.#.R.#",
+  "#X.1#a#X#",
+  "###B#B###",
+  "#########"
+ ],
+ "witnessPins": [11, 15],
+ "witnessSwitches": [20, 24]
+}

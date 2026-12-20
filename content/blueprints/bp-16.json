@@ -1,0 +1,22 @@
+{
+  "id": "bp-16",
+  "kind": "BLUEPRINT",
+  "index": 16,
+  "title": "First Zap",
+  "moves": 3,
+  "exactMoves": 3,
+  "colors": 4,
+  "seed": 13,
+  "baseCoins": 0,
+  "boNote": "Each Magnet Coil takes two hits and blasts its four neighbors.",
+  "tutorial": "Break one coil right next to the other for a free chain hit!",
+  "layout": ["YGYGGY", "BRGGRB", "uGYRGB", "GRGRYR", "RYYBYB", "mRGBRm"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "......", "......", "......", "......", "......"],
+  "refills": ["RYGYGYRBGYRRBR", "RYBBRBRYGYGBRG", "GGBGYBRYGBGGGR", "BBBGGYBRBRRBGB", "GBYGBGBYGRYRRG", "YYGYGBRYRYGBGB"],
+  "goals": [{
+      "type": "MAGNET"
+    }],
+  "witness": [[0, 1, 2, -1], [0, 7, 8, -1], [0, 24, 25, -1]],
+  "forgeStats": "first moves that win 6/21, noisy play wins 9%"
+}

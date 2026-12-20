@@ -1,6 +1,8 @@
 package com.brickyard.engine.rules;
 
 import com.brickyard.engine.model.Board;
+import com.brickyard.engine.model.GoalSpec;
+import com.brickyard.engine.model.Kinds;
 import com.brickyard.engine.model.Level;
 
 import java.util.HashMap;
@@ -9,11 +11,31 @@ import java.util.Map;
 
 /**
  * Bounded iterative-deepening solver for Blueprint Puzzles (runs on-device in milliseconds).
- * Returns a guaranteed winning first move from the current board state within {@code movesLeft},
- * or {@code null} if no winning line remains from here (so the UI can suggest Undo).
+ * Supports both direct move hints and 3-tier progressive clues (Nudge -> Key Piece -> Exact Move)
+ * so young strategists can get just enough help without spoiling the whole puzzle.
  */
 public final class BlueprintHint {
-    private static final int MAX_NODES = 30000;
+    public static final int TIER_NUDGE = 1;
+    public static final int TIER_KEY_PIECE = 2;
+    public static final int TIER_EXACT_MOVE = 3;
+
+    public static final class Clue {
+        public final int tier;
+        public final Action action;       // null for NUDGE or dead-end
+        public final int focusCell;       // cell to softly highlight (tier >= 2) or -1
+        public final boolean deadEnd;
+        public final String message;
+
+        Clue(int tier, Action action, int focusCell, boolean deadEnd, String message) {
+            this.tier = tier;
+            this.action = action;
+            this.focusCell = focusCell;
+            this.deadEnd = deadEnd;
+            this.message = message;
+        }
+    }
+
+    private static final int MAX_NODES = 65000;
     private int nodes;
     private final Map<Long, Integer> failedAt = new HashMap<>();
 
@@ -26,7 +48,7 @@ public final class BlueprintHint {
             Board verify = board.copy();
             if (TurnEngine.play(verify, first, false).status != TurnResult.Status.INVALID) return first;
         }
-        int budget = Math.min(board.movesLeft, 5);
+        int budget = Math.min(board.movesLeft, 6);
         if (budget <= 0) return null;
         BlueprintHint solver = new BlueprintHint();
         for (int depth = 1; depth <= budget; depth++) {
@@ -35,6 +57,40 @@ public final class BlueprintHint {
             if (solver.nodes >= MAX_NODES) break;
         }
         return null;
+    }
+
+    /** Returns a progressive hint for tier 1 (Nudge), 2 (Key Piece), or 3 (Exact Move). */
+    public static Clue clue(Board board, int tier) {
+        Action sol = solveNext(board);
+        if (sol == null) {
+            return new Clue(tier, null, -1, true, "No winning line left from here — tap Undo!");
+        }
+        int r = sol.a / board.cols, c = sol.a % board.cols;
+        if (tier <= TIER_NUDGE) {
+            String hint;
+            if (sol.type == Action.TAP) {
+                hint = "Nudge: look at a power-up near row " + (r + 1) + " — firing it right now helps!";
+            } else if (Moves.isPower(board, sol.a) || Moves.isPower(board, sol.b)) {
+                hint = "Nudge: try moving a power-up in row " + (r + 1) + " or column " + (c + 1) + "!";
+            } else {
+                String goalName = remainingGoalName(board);
+                hint = "Nudge: look around row " + (r + 1) + ", col " + (c + 1)
+                        + (goalName.isEmpty() ? "" : " (helps clear " + goalName + ")") + ".";
+            }
+            return new Clue(TIER_NUDGE, null, -1, false, hint);
+        }
+        if (tier == TIER_KEY_PIECE) {
+            return new Clue(TIER_KEY_PIECE, null, sol.a, false, "Clue: start with the glowing piece!");
+        }
+        String msg = sol.type == Action.TAP ? "Move: tap the glowing power-up!" : "Move: swap the two glowing pieces!";
+        return new Clue(TIER_EXACT_MOVE, sol, sol.a, false, msg);
+    }
+
+    private static String remainingGoalName(Board b) {
+        for (int g = 0; g < b.level.goals.size(); g++) {
+            if (b.remaining(g) > 0) return b.level.goals.get(g).label();
+        }
+        return "";
     }
 
     private Action searchRoot(Board root, int depth) {

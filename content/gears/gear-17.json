@@ -1,0 +1,60 @@
+{
+ "id": "gear-17",
+ "index": 17,
+ "bay": 5,
+ "title": "Safe Belt Ratchet",
+ "prompt": "Use the belt drive to unlock the rocket pump turning CCW.",
+ "lesson": "A crossed belt flips direction! Check what way Pulley B spins before linking the ratchet.",
+ "boNote": "Belts and ratchets together \u2014 double-check every flip.",
+ "w": 22,
+ "h": 12,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 3,
+   "teeth": 16,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "teeth": 16,
+   "role": "fixed",
+   "label": "Pulley A"
+  },
+  {
+   "x": 11,
+   "y": 9,
+   "teeth": 16,
+   "role": "fixed",
+   "label": "Pulley B"
+  },
+  {
+   "x": 19,
+   "y": 9,
+   "teeth": 16,
+   "role": "output",
+   "wantDir": "CCW",
+   "label": "Pump",
+   "ratchet": "CCW"
+  }
+ ],
+ "tray": [
+  2,
+  2,
+  1
+ ],
+ "maxPlace": 2,
+ "belts": [
+  {
+   "a": 1,
+   "b": 2,
+   "crossed": true
+  }
+ ],
+ "blocked": [],
+ "rewardCoins": 24,
+ "hintConcept": "Bridge both straight gaps with 16T gears (between Motor & Pulley A, and between Pulley B & Pump)!",
+  "witness": [[7, 3, 16, 0], [15, 9, 16, 0]]
+}

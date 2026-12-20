@@ -44,8 +44,9 @@ public final class CarArt {
         boolean hasWheels = eq.get("WHEELS") != null;
         Draw.shadowEllipse(c, 200, 182, 330, 18);
 
-        float lift = vehicle.equals("trailblazer") ? 22 + chassisLook * 8 : 0;
-        float wheelR = vehicle.equals("trailblazer") ? 36 + wheelLook * 3 : vehicle.equals("apex") ? 28 : 31;
+        float lift = vehicle.equals("trailblazer") ? 22 + chassisLook * 8 : vehicle.equals("titan") ? 26 + chassisLook * 6 : 0;
+        float wheelR = vehicle.equals("trailblazer") ? 36 + wheelLook * 3 : vehicle.equals("titan") ? 33 + wheelLook * 2
+                : vehicle.equals("volt") ? 26 : vehicle.equals("apex") ? 28 : 31;
         float axleY = 180 - wheelR;
         float bodyBottom = axleY - 6 - lift * 0.4f;
 
@@ -70,6 +71,31 @@ public final class CarArt {
             body.lineTo(312, bodyBottom - 66);
             body.lineTo(356, bodyBottom - 60);
             body.lineTo(356, bodyBottom);
+            body.close();
+        } else if (vehicle.equals("titan")) {
+            // 6x6 Monster Brick Hauler: angled dump bed + boxy tall cab
+            body.moveTo(28, bodyBottom - 18);
+            body.lineTo(16, bodyBottom - 88);
+            body.lineTo(192, bodyBottom - 88);
+            body.lineTo(212, bodyBottom - 54);
+            body.lineTo(232, bodyBottom - 54);
+            body.lineTo(232, bodyBottom - 120);
+            body.lineTo(334, bodyBottom - 120);
+            body.lineTo(354, bodyBottom - 70);
+            body.lineTo(374, bodyBottom - 62);
+            body.lineTo(374, bodyBottom);
+            body.lineTo(28, bodyBottom);
+            body.close();
+        } else if (vehicle.equals("volt")) {
+            // Twin-Jet Rocket Dragster / F1
+            body.moveTo(24, bodyBottom);
+            body.lineTo(28, bodyBottom - 42);
+            body.lineTo(112, bodyBottom - 48);
+            body.lineTo(162, bodyBottom - 68);
+            body.lineTo(238, bodyBottom - 66);
+            body.lineTo(306, bodyBottom - 36);
+            body.lineTo(384, bodyBottom - 18);
+            body.lineTo(384, bodyBottom);
             body.close();
         } else {
             body.moveTo(30, bodyBottom);
@@ -115,9 +141,12 @@ public final class CarArt {
             np.setTextAlign(android.graphics.Paint.Align.CENTER);
             c.drawText(String.valueOf(carNumber), nx, ny + 7, np);
         }
-        float roofY = vehicle.equals("comet") ? bodyBottom - 96 : vehicle.equals("trailblazer") ? bodyBottom - 118 : bodyBottom - 80;
-        float roofL = vehicle.equals("comet") ? 168 : vehicle.equals("trailblazer") ? 138 : 190;
-        float roofR = vehicle.equals("comet") ? 260 : vehicle.equals("trailblazer") ? 292 : 250;
+        float roofY = vehicle.equals("comet") ? bodyBottom - 96 : vehicle.equals("trailblazer") ? bodyBottom - 118
+                : vehicle.equals("titan") ? bodyBottom - 120 : vehicle.equals("volt") ? bodyBottom - 68 : bodyBottom - 80;
+        float roofL = vehicle.equals("comet") ? 168 : vehicle.equals("trailblazer") ? 138
+                : vehicle.equals("titan") ? 236 : vehicle.equals("volt") ? 166 : 190;
+        float roofR = vehicle.equals("comet") ? 260 : vehicle.equals("trailblazer") ? 292
+                : vehicle.equals("titan") ? 328 : vehicle.equals("volt") ? 236 : 250;
         int studs = (int) ((roofR - roofL) / 22);
         for (int k = 0; k < studs; k++) Draw.stud(c, roofL + 11 + k * 22, roofY - 2, 8, bodyColor);
         // windows
@@ -126,11 +155,29 @@ public final class CarArt {
             win.moveTo(170, bodyBottom - 56); win.lineTo(176, bodyBottom - 86); win.lineTo(258, bodyBottom - 86); win.lineTo(288, bodyBottom - 56); win.close();
         } else if (vehicle.equals("trailblazer")) {
             win.moveTo(140, bodyBottom - 70); win.lineTo(146, bodyBottom - 108); win.lineTo(290, bodyBottom - 108); win.lineTo(298, bodyBottom - 70); win.close();
+        } else if (vehicle.equals("titan")) {
+            win.moveTo(246, bodyBottom - 64); win.lineTo(248, bodyBottom - 108); win.lineTo(324, bodyBottom - 108); win.lineTo(340, bodyBottom - 64); win.close();
+        } else if (vehicle.equals("volt")) {
+            win.moveTo(170, bodyBottom - 44); win.lineTo(192, bodyBottom - 62); win.lineTo(234, bodyBottom - 60); win.lineTo(260, bodyBottom - 40); win.close();
         } else {
             win.moveTo(168, bodyBottom - 50); win.lineTo(210, bodyBottom - 72); win.lineTo(250, bodyBottom - 70); win.lineTo(300, bodyBottom - 46); win.close();
         }
         Draw.path(c, win, 0xFF9FD8F2, 4);
         c.drawLine(winX(vehicle) - 20, bodyBottom - 80, winX(vehicle), bodyBottom - 60, Draw.line(0x88FFFFFF, 6));
+        if (vehicle.equals("volt")) {
+            // Twin jet nacelles + glowing afterburner plumes
+            Draw.rrect(c, 22, bodyBottom - 62, 108, bodyBottom - 40, 8, Pal.STEEL_DARK, 3);
+            Draw.rrect(c, 34, bodyBottom - 42, 104, bodyBottom - 24, 7, 0xFF3A4552, 3);
+            float fl = 14 + 8 * (float) Math.sin(t * 28);
+            Draw.circle(c, 20 - fl * 0.4f, bodyBottom - 51, 9 + fl * 0.35f, 0xFF56E1FF, 0);
+            Draw.circle(c, 24 - fl * 0.3f, bodyBottom - 51, 5 + fl * 0.2f, 0xFFFFFFFF, 0);
+        } else if (vehicle.equals("titan")) {
+            // Yellow hazard chevron strip along dump bed
+            for (int k = 0; k < 5; k++) {
+                float sx = 36 + k * 30;
+                Draw.rrect(c, sx, bodyBottom - 46, sx + 16, bodyBottom - 30, 2, 0xFF222222, 0);
+            }
+        }
         // chassis upgrades: roll cage / rescue cage / ground-effect skirt
         if (chassisLook == 2) {
             if (vehicle.equals("apex")) Draw.rrect(c, 60, bodyBottom - 8, 340, bodyBottom + 4, 4, 0xFF333333, 3);
@@ -204,11 +251,15 @@ public final class CarArt {
 
         // ---- wheels (spin with wheelAngle)
         if (hasWheels) {
-            float[] ax = vehicle.equals("apex") ? new float[]{96, 312} : vehicle.equals("trailblazer") ? new float[]{104, 300} : new float[]{100, 300};
+            float[] ax = vehicle.equals("titan") ? new float[]{76, 162, 316}
+                    : vehicle.equals("volt") ? new float[]{88, 330}
+                    : vehicle.equals("apex") ? new float[]{96, 312}
+                    : vehicle.equals("trailblazer") ? new float[]{104, 300}
+                    : new float[]{100, 300};
             int rim = wheelLook == 2 ? Pal.GOLD : wheelLook == 1 ? 0xFFDDDDDD : Pal.STEEL;
             for (float wx : ax) {
                 Draw.circle(c, wx, axleY, wheelR, 0xFF222222, 4);
-                int treads = wheelLook == 1 || vehicle.equals("trailblazer") ? 12 : 0;
+                int treads = wheelLook == 1 || vehicle.equals("trailblazer") || vehicle.equals("titan") ? 12 : 0;
                 for (int k = 0; k < treads; k++) {
                     double a = wheelAngle + k * Math.PI * 2 / treads;
                     c.drawLine(wx + (float) Math.cos(a) * (wheelR - 6), axleY + (float) Math.sin(a) * (wheelR - 6),
@@ -230,7 +281,7 @@ public final class CarArt {
     }
 
     private static float winX(String v) {
-        return v.equals("comet") ? 200 : v.equals("trailblazer") ? 180 : 220;
+        return v.equals("comet") ? 200 : v.equals("trailblazer") ? 180 : v.equals("titan") ? 290 : v.equals("volt") ? 210 : 220;
     }
 
     static int look(GarageCatalog cat, String partId) {

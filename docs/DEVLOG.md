@@ -81,3 +81,33 @@ Assistant choices where the plan left a rule open, chosen to match the genre and
   - Gear Fix-Its: physically phase-meshed gear teeth, live direction/speed badges, green mesh-peg highlights while dragging, tap-to-remove, Together Mode toggle, dialogue overlap fix, and a **Free-Build Gear Pegboard** sandbox with unlimited gears and Straight/Crossed Belt mode.
   - Match-3 & Hub: **Blueprint 1-move Undo**, Together-mode **Team Combo** callouts, **Bay Level Picker** (`LevelSelectScreen`), and **Grandpa Bo's Shop Manual** (`ManualScreen`).
 - **Emulator visual smoke test (`firehd10_api30`):** verified `adb install -r` over saved progress and caught/fixed 5 layout details (full-screen gradient seam, Blueprint subtitle margin next to `?`, padlock vs. coin pill overlap on locked Bench cards, and Gear List 2-line caption spacing). Zero crashes; `verifyAllContent` and 50 JUnit tests pass.
+
+
+## v2.0.0 — 2026-12-20
+
+- **Branch:** `v2.0` -> merged to `main`, tagged `v2.0.0` (`versionCode=3`, `versionName=2.0`).
+- **Content Expansion:**
+  - 75 bot-tuned story levels across 5 bays (all 75/75 in target difficulty bands, 1,000 bot runs each).
+  - Bay 4 (**Heavy Construction & Crane Bay**, **The Titan** 6×6 Monster Brick Hauler, Frost Ice `1–2` layers).
+  - Bay 5 (**Speed Lab & Rocket Strip**, **The Volt** Twin-Jet Rocket Dragster, Magnet Coils 2-hit + 4-way cross zap).
+  - 90 vehicle parts + 8 buyable modular **Chassis Lab** blocks (`Speed/Grip/Boost/Weight`) + 2-gear live **Gearbox** (`8T/16T/24T`).
+  - 5 calibrated Test Tracks (Repair-1 Bronze + full-starter Bronze + best-build Gold), Custom **Track Builder** (up to 3 courses, `ice`/`boost`/`loop`), 4 **Championship Cups** racing live Bo/Juno/Sprocket rivals.
+  - 24 solver-proven **Blueprint Puzzles** (`bp-01..bp-24`, IDDFS proven, `<25%` noisy win rate).
+  - 21 **Gear Fix-Its** (`gear-01..gear-21`, coaxial stacked ratios up to `×9`/`⅙×` + one-way ratchets).
+  - 8 **Shop Contraptions** (`contraption-01..contraption-08`, exhaustive bitmask verified).
+- **UX & Polish:**
+  - `1×`/`1.6×` Fast Animation toggle (saved in profile).
+  - 1-move Story Rewind (Story & Track Day) + unlimited Blueprint Undo.
+  - 3-tier Progressive Hints (`Nudge → Clue → Step`) on Blueprints, Gears, and Contraptions.
+  - Loss screen **Peek at Board** + **Run Highlights** on Win & Loss cards.
+  - Shop Manual **Obstacles & Gears** tab.
+  - New synthesized SFX: `ice`, `magnet`, `pin`, `switch_click`, `ball_roll`, `loop_whoosh`, `trophy`.
+- **QA Caught & Fixed on `firehd10_api30` (1920×1200):**
+  - Fixed `TrackBuilderScreen` top-bar overlap between `Course 3` tab and Stars pill.
+  - Fixed `BenchScreen` Chassis Lab counting 6 pre-initialized empty strings instead of non-empty blocks (now correctly shows `Chassis Blocks (0 / 6)` and strips `""` when equipping).
+  - Fixed `Progress.cupUnlocked()` accepting repair IDs (`b1-r5`, `b2-r5`, `b4-r5`, `b5-r5`) in addition to bay IDs.
+  - Verified `v1.1.0 → v2.0.0` `adb install -r` save migration with zero `AndroidRuntime` crashes.
+- **Verification:**
+  - `:engine:test` — 58/58 passed.
+  - `:tools:verifyAllContent` — **PASS: 0 problem(s)**.
+  - APK signer SHA-256: `a270bed4b0b7342a1ae5505fa6d248c12fc427bc8a2059f03b226cab08e1b533` (v1+v2+v3 verified, 0 permissions, `3.6 MB`).

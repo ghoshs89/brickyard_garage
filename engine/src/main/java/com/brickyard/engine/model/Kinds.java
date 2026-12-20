@@ -10,6 +10,7 @@ public final class Kinds {
     public static final byte CRATE = 2;   // Stud Crate, 1..3 layers, immovable
     public static final byte OIL = 3;     // Oil Spill, immovable, spreads if a turn clears none
     public static final byte PART = 4;    // Rare Car Part: falls, swappable, never matches, collected at exits
+    public static final byte MAGNET = 5;  // Magnet Coil: 2 hits, discharges a 4-way cross zap when cleared
 
     // ---- piece colours (distinct silhouette per colour, so shape alone identifies a piece)
     public static final int RED_BRICK = 0;

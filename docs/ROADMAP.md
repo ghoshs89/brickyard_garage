@@ -24,3 +24,12 @@ Scope is `docs/PLAN.md` (Gemini's plan, adopted as-is). Status is updated only f
 - Tune difficulty from what you see on the tablet. The bot bands are a starting point, not his experience.
 - More content: a fourth bay, or more Blueprints and gear puzzles. The forge and verifier make this quick.
 - Voice-over for the conversations.
+
+
+## Shipped in `v2.0.0`
+- Bay 4 (*Heavy Construction & Crane Bay*, **The Titan**, Frost Ice) & Bay 5 (*Speed Lab & Rocket Strip*, **The Volt**, Magnet Coils)
+- Real Brick Chassis Lab (`Weight` stat trade-offs) & 2-Gear live Transmission (`8T/16T/24T`)
+- Custom Track Builder (`Ice Sheet`, `Boost Pad`, 360° `Stunt Loop`, auto-computed par times)
+- Live head-to-head Championship Cups (4 rallies vs. Bo, Juno, Sprocket)
+- 12 Master Blueprints (`bp-13..bp-24`), 12 Compound/Ratchet Gear Fix-Its (`gear-10..gear-21`), 8 Shop Contraptions (`contraption-01..contraption-08`)
+- `1×`/`1.6×` Fast Animation toggle, 1-move Story Rewind, 3-tier Progressive Hints, Loss screen Peek at Board & Run Highlights

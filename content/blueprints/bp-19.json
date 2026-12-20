@@ -1,0 +1,22 @@
+{
+  "id": "bp-19",
+  "kind": "BLUEPRINT",
+  "index": 19,
+  "title": "Quarry Blast",
+  "moves": 4,
+  "exactMoves": 4,
+  "colors": 4,
+  "seed": 3472,
+  "baseCoins": 0,
+  "boNote": "Double crates and twin power-ups. One order wins in four moves.",
+  "tutorial": "Try swapping the two power-ups if they meet.",
+  "layout": ["GYGGuB", "BBGYRR", "YBYBYB", "YG2RGG", "GY2YBR", "2RBR2Y"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "......", "......", "......", "......", "......"],
+  "refills": ["GBGRRBGGYRBGGB", "YBGGRBRYGYYGGB", "RGBYYGGRRYGYYG", "RYBGRGYGRBYRGY", "BYGYGYBRGGGBYG", "RBBGYRYGGRRRRR"],
+  "goals": [{
+      "type": "CRATE"
+    }],
+  "witness": [[0, 24, 25, -1], [0, 12, 13, -1], [1, 2, -1, -1], [0, 10, 16, -1]],
+  "forgeStats": "first moves that win 1/10, noisy play wins 0%"
+}

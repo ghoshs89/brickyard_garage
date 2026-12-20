@@ -1,0 +1,33 @@
+{
+ "id": "b5-02",
+ "kind": "STORY",
+ "bay": 5,
+ "index": 62,
+ "title": "Chain Zap",
+ "difficulty": "WARMUP",
+ "moves": 13,
+ "colors": 5,
+ "seed": 3294,
+ "baseCoins": 14,
+ "layout": [
+  "........",
+  "........",
+  "..m..m..",
+  "...m....",
+  "....m...",
+  "..m..m..",
+  "........",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "MAGNET"
+  },
+  {
+   "type": "COLOR",
+   "color": "RED",
+   "count": 45
+  }
+ ],
+ "tutorial": "Line up Magnet Coils so breaking one zaps its neighbor for free!"
+}

@@ -24,8 +24,8 @@ public final class HubScreen extends Screen {
     public int bay = 1;
     /** DecorScreen previews a design here before it is bought ("try it in the room"). */
     public final Map<String, Integer> preview = new HashMap<>();
-    private final Button play, repairs, decorate, bench, blueprints, gears, levelsBtn, manualBtn, parents;
-    private final Button[] bayTabs = new Button[3];
+    private final Button play, repairs, decorate, bench, blueprints, gears, contraptions, cupsBtn, levelsBtn, manualBtn, parents;
+    private final Button[] bayTabs = new Button[5];
     private float sceneX, sceneY, sceneS;
     private boolean userPickedBay;
 
@@ -37,8 +37,10 @@ public final class HubScreen extends Screen {
         repairs.icon = new Button.Icon() { @Override public void draw(Canvas c, float x, float y, float s) { Draw.star(c, x + s / 2, y + s / 2, s / 2, Pal.GOLD, 3); } };
         decorate = new Button("Decorate", 0xFF9FD3E8, new Runnable() { @Override public void run() { g.push(new DecorScreen(g, HubScreen.this)); } });
         bench = new Button("Brick Bench", 0xFFFF8A1F, new Runnable() { @Override public void run() { g.push(new BenchScreen(g, vehicleFor(bay))); } });
-        blueprints = new Button("Blueprints", 0xFF5B8FD9, new Runnable() { @Override public void run() { g.push(new PuzzleListScreen(g, true)); } });
-        gears = new Button("Gear Fix-Its", 0xFFB58CFF, new Runnable() { @Override public void run() { g.push(new PuzzleListScreen(g, false)); } });
+        blueprints = new Button("Blueprints", 0xFF5B8FD9, new Runnable() { @Override public void run() { g.push(new PuzzleListScreen(g, PuzzleListScreen.MODE_BLUEPRINTS)); } });
+        gears = new Button("Gear Fix-Its", 0xFFB58CFF, new Runnable() { @Override public void run() { g.push(new PuzzleListScreen(g, PuzzleListScreen.MODE_GEARS)); } });
+        contraptions = new Button("Contraptions", 0xFF2A9D8F, new Runnable() { @Override public void run() { g.push(new PuzzleListScreen(g, PuzzleListScreen.MODE_CONTRAPTIONS)); } });
+        cupsBtn = new Button("Cups", 0xFFD99528, new Runnable() { @Override public void run() { g.push(new CupScreen(g, vehicleFor(bay))); } });
         levelsBtn = new Button("Levels", 0xFF6B8E6E, new Runnable() {
             @Override public void run() { g.push(new LevelSelectScreen(g, bay)); }
         });
@@ -47,11 +49,12 @@ public final class HubScreen extends Screen {
         });
         parents = new Button("Parents", 0xFFBDB6A8, new Runnable() { @Override public void run() { g.push(new SettingsScreen(g)); } });
         parents.textSize = 24;
-        for (Button b : new Button[]{play, repairs, decorate, bench, blueprints, gears, levelsBtn, manualBtn, parents}) buttons.add(b);
-        for (int k = 0; k < 3; k++) {
+        blueprints.textSize = gears.textSize = contraptions.textSize = cupsBtn.textSize = levelsBtn.textSize = manualBtn.textSize = decorate.textSize = bench.textSize = 22;
+        for (Button b : new Button[]{play, repairs, decorate, bench, blueprints, gears, contraptions, cupsBtn, levelsBtn, manualBtn, parents}) buttons.add(b);
+        for (int k = 0; k < 5; k++) {
             final int n = k + 1;
             bayTabs[k] = new Button("Bay " + n, 0xFFE8C89A, new Runnable() { @Override public void run() { bay = n; userPickedBay = true; bayIntroIfNew(); } });
-            bayTabs[k].textSize = 26;
+            bayTabs[k].textSize = 22;
             buttons.add(bayTabs[k]);
         }
     }
@@ -77,8 +80,8 @@ public final class HubScreen extends Screen {
 
     /** The bay he is working on: the first one with unfinished repairs (never ahead of the story). */
     int currentBay() {
-        for (int b = 1; b <= 3; b++) if (!g.progress.bayComplete(b)) return b;
-        return 3;
+        for (int b = 1; b <= 5; b++) if (!g.progress.bayComplete(b)) return b;
+        return 5;
     }
 
     boolean bayOpen(int b) {
@@ -112,16 +115,19 @@ public final class HubScreen extends Screen {
         sceneS = Math.min(areaW / 1000f, areaH / 560f);
         sceneX = 30 + (areaW - 1000 * sceneS) / 2;
         sceneY = 100 + (areaH - 560 * sceneS) / 2;
-        play.at(colX, 110, colW, 130);
-        repairs.at(colX, 262, colW, 92);
-        decorate.at(colX, 368, colW / 2 - 8, 92);
-        bench.at(colX + colW / 2 + 8, 368, colW / 2 - 8, 92);
-        blueprints.at(colX, 474, colW / 2 - 8, 92);
-        gears.at(colX + colW / 2 + 8, 474, colW / 2 - 8, 92);
-        levelsBtn.at(colX, 580, colW / 2 - 8, 86);
-        manualBtn.at(colX + colW / 2 + 8, 580, colW / 2 - 8, 86);
-        parents.at(vw - 170, 14, 150, 70);
-        for (int k = 0; k < 3; k++) bayTabs[k].at(470 + k * 160, 18, 150, 66);
+        play.at(colX, 100, colW, 114);
+        repairs.at(colX, 228, colW, 82);
+        decorate.at(colX, 322, colW / 2 - 6, 78);
+        bench.at(colX + colW / 2 + 6, 322, colW / 2 - 6, 78);
+        blueprints.at(colX, 412, colW / 2 - 6, 78);
+        gears.at(colX + colW / 2 + 6, 412, colW / 2 - 6, 78);
+        contraptions.at(colX, 502, colW / 2 - 6, 78);
+        cupsBtn.at(colX + colW / 2 + 6, 502, colW / 2 - 6, 78);
+        levelsBtn.at(colX, 592, colW / 2 - 6, 76);
+        manualBtn.at(colX + colW / 2 + 6, 592, colW / 2 - 6, 76);
+        parents.at(vw - 170, 14, 150, 68);
+        float tw = Math.min(116, (vw - 650) / 5f - 6);
+        for (int k = 0; k < 5; k++) bayTabs[k].at(454 + k * (tw + 6), 18, tw, 64);
     }
 
     @Override
@@ -137,18 +143,23 @@ public final class HubScreen extends Screen {
         manualBtn.enabled = true;
         blueprints.enabled = !closed;
         gears.enabled = !closed;
+        contraptions.enabled = !closed;
+        cupsBtn.enabled = !closed;
         int affordable = 0;
         for (GarageCatalog.Repair r : g.content.garage.repairs.values()) if (g.progress.repairAvailable(r) && g.profile.stars >= r.stars) affordable++;
         repairs.badge = affordable > 0 ? "!" : null;
         repairs.color = affordable > 0 && ((int) (time * 2)) % 2 == 0 ? Pal.lighter(Pal.GOLD, 0.3f) : Pal.GOLD;
         bench.enabled = g.progress.slotUnlocked(vehicleFor(bay), "CHASSIS");
         decorate.enabled = true;
-        int bpOpen = 0, gearOpen = 0;
+        int bpOpen = 0, gearOpen = 0, ctOpen = 0;
         for (com.brickyard.engine.profile.Campaign.Unlockable u : g.content.campaign.blueprints) if (g.progress.blueprintUnlocked(u.id) && !g.profile.won.contains(u.id)) bpOpen++;
         for (com.brickyard.engine.profile.Campaign.Unlockable u : g.content.campaign.gears) if (g.progress.gearUnlocked(u.id) && !g.profile.won.contains(u.id)) gearOpen++;
+        for (com.brickyard.engine.profile.Campaign.Unlockable u : g.content.campaign.contraptions) if (g.progress.contraptionUnlocked(u.id) && !g.profile.won.contains(u.id)) ctOpen++;
         blueprints.badge = bpOpen > 0 ? String.valueOf(bpOpen) : null;
         gears.badge = gearOpen > 0 ? String.valueOf(gearOpen) : null;
-        for (int k = 0; k < 3; k++) {
+        contraptions.badge = ctOpen > 0 ? String.valueOf(ctOpen) : null;
+        cupsBtn.badge = g.profile.cupTrophies.isEmpty() ? null : String.valueOf(g.profile.cupTrophies.size());
+        for (int k = 0; k < 5; k++) {
             bayTabs[k].enabled = bayOpen(k + 1);
             bayTabs[k].color = bay == k + 1 ? 0xFFFFE066 : 0xFFE8C89A;
         }

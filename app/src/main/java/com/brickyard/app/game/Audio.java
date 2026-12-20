@@ -20,7 +20,8 @@ public final class Audio {
     private boolean paused;
 
     private static final String[] SFX = {"snap_0", "snap_1", "snap_2", "snap_3", "snap_4", "swap", "bounce", "ratchet", "hiss",
-            "whirr", "thump", "nitro", "spray", "mesh", "rev", "coin", "star", "win", "retry", "crate", "oil", "part", "tap", "unclamp", "jam", "horn"};
+            "whirr", "thump", "nitro", "spray", "mesh", "rev", "coin", "star", "win", "retry", "crate", "oil", "part", "tap", "unclamp", "jam", "horn",
+            "ice", "magnet", "pin", "switch_click", "ball_roll", "loop_whoosh", "trophy"};
 
     public Audio(Context ctx) {
         this.ctx = ctx;

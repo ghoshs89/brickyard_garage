@@ -1,0 +1,22 @@
+{
+ "id": "contraption-06",
+ "index": 6,
+ "bay": 3,
+ "title": "Double Gate Rig",
+ "prompt": "Heavy ball opens Gate A, which clears the path for both balls to reach buckets.",
+ "lesson": "Map the chain reaction: Pin -> Plate 1 -> Gate A -> Bucket.",
+ "boNote": "That's how our garage doors interlock \u2014 one step frees the next.",
+ "hintConcept": "Pull the heavy ball pin and steel ball pin, flipping the right switch toward B.",
+ "rewardCoins": 28,
+ "rewardTool": "BROOM",
+ "grid": [
+  "#H.#S..#",
+  "#P.#P..#",
+  "#1.#a..#",
+  "#B.#L..#",
+  "###X.B.#",
+  "########"
+ ],
+ "witnessPins": [9, 12],
+ "witnessSwitches": [28]
+}

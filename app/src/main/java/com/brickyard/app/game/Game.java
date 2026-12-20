@@ -79,6 +79,7 @@ public final class Game {
         progress = new Progress(profile, content.campaign, content.garage);
         audio.soundOn = profile.sound;
         audio.musicOn = profile.music;
+        speed = profile.fastAnim ? 1.6f : 1f;
         push(new HubScreen(this));
         // Reopening the app drops him straight back onto the board he left.
         if (profile.inProgress != null && !shopClosed()) {
@@ -154,6 +155,28 @@ public final class Game {
     public Level level(String id) {
         if (id.startsWith("trackday-")) return TrackDayGenerator.generate(Integer.parseInt(id.substring(9)));
         return content.levels.get(id);
+    }
+
+    public com.brickyard.engine.contraptions.ContraptionPuzzle contraption(String id) {
+        return content.contraptions.get(id);
+    }
+
+    public com.brickyard.engine.cars.GarageCatalog.Track customTrack(Profile.CustomTrack ct) {
+        List<com.brickyard.engine.cars.GarageCatalog.Segment> segs = new ArrayList<>();
+        for (String type : ct.segments) {
+            com.brickyard.engine.cars.GarageCatalog.TrackPiece tp = content.garage.trackPieces.get(type);
+            com.brickyard.engine.cars.GarageCatalog.Segment s = new com.brickyard.engine.cars.GarageCatalog.Segment();
+            s.type = type;
+            s.length = tp != null ? tp.defaultLength : 22;
+            segs.add(s);
+        }
+        return com.brickyard.engine.cars.BrickVehicleModel.buildCustomTrack("custom-" + ct.name, ct.name, segs, content.garage);
+    }
+
+    public void toggleFastAnim() {
+        profile.fastAnim = !profile.fastAnim;
+        speed = profile.fastAnim ? 1.6f : 1f;
+        save();
     }
 
     public void startLevel(Level L, boolean together) {

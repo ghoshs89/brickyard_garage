@@ -33,7 +33,7 @@ public final class Moves {
 
     /** Tappable power-ups: Nitro, Buggy, Airbag (the Sprayer only fires by swapping). */
     public static boolean isTappable(Board b, int i) {
-        return isPower(b, i) && b.clamp[i] == 0 && b.power[i] != Kinds.SPRAYER;
+        return isPower(b, i) && b.clamp[i] == 0 && b.ice[i] == 0 && b.power[i] != Kinds.SPRAYER;
     }
 
     static void exchange(Board b, int a, int c) {

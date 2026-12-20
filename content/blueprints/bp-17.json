@@ -1,0 +1,22 @@
+{
+  "id": "bp-17",
+  "kind": "BLUEPRINT",
+  "index": 17,
+  "title": "Chain Polarity",
+  "moves": 3,
+  "exactMoves": 3,
+  "colors": 4,
+  "seed": 71,
+  "baseCoins": 0,
+  "boNote": "Two power-ups and three live coils. Find the key spark.",
+  "tutorial": "Save your power-up for the turn that breaks a coil.",
+  "layout": ["RYBYRG", "YmRYYR", "RYRBRG", "GGYmGv", "YGYRBB", "mBvRYY"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "......", "......", "......", "......", "......"],
+  "refills": ["BYBGGRRRYBYRYB", "RBYYRRGRYGBRBR", "RGYRYRBRYYYGBG", "YBBGYYGRRGBYGY", "GBYBRGGRYBGGGY", "BGGYBBBYBYGBRG"],
+  "goals": [{
+      "type": "MAGNET"
+    }],
+  "witness": [[0, 26, 32, -1], [0, 18, 24, -1], [0, 18, 19, -1]],
+  "forgeStats": "first moves that win 5/16, noisy play wins 2%"
+}

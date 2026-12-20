@@ -50,11 +50,11 @@ public final class RepairScreen extends Screen implements GameView.Overlay {
         if (!r.unlocksSlot.isEmpty())
             lines.add(new Story.Line(1, 3, "New on the Brick Bench: " + r.unlocksSlot.replace(",", " and ").toLowerCase() + " for " + g.content.garage.vehicles.get(bay.vehicle).name + "!"));
         if (bayDone) lines.addAll(Story.bayDone(bay.outro, bayNo));
-        if (bayDone && bayNo == 3) lines.addAll(Story.finale(g.profile.playerName));
+        if (bayDone && bayNo == 5) lines.addAll(Story.finale(g.profile.playerName));
         g.pop();
         g.say(lines, new Runnable() {
             @Override public void run() {
-                if (bayDone && bayNo < 3) { hub.bay = bayNo + 1; }
+                if (bayDone && bayNo < 5) { hub.bay = bayNo + 1; }
                 g.checkClosingTime(false);
             }
         });

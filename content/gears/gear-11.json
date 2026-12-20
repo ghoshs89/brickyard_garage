@@ -1,0 +1,49 @@
+{
+ "id": "gear-11",
+ "index": 11,
+ "bay": 4,
+ "title": "Stacked x6",
+ "prompt": "Drive the quarry blower at SIX times motor speed!",
+ "lesson": "24T->8T gives x3. Stack a 16T on top driving an 8T (x2), and 3 x 2 = x6!",
+ "boNote": "Compound trains multiply their stages \u2014 small space, huge speed!",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 24,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "teeth": 8,
+   "role": "fixed",
+   "label": "Stage 1"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 6,
+   "label": "Blower",
+   "layer": 1
+  }
+ ],
+ "tray": [
+  1,
+  2,
+  1
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 20,
+ "allowStack": true,
+ "hintConcept": "Drop a 16T gear on Layer 1 over the 8T Stage 1 gear.",
+ "witness": [[7, 5, 16, 1]]
+}

@@ -2,6 +2,7 @@ package com.brickyard.tools;
 
 import com.brickyard.engine.cars.BrickVehicleModel;
 import com.brickyard.engine.cars.GarageCatalog;
+import com.brickyard.engine.contraptions.ContraptionPuzzle;
 import com.brickyard.engine.gears.GearPuzzle;
 import com.brickyard.engine.model.Board;
 import com.brickyard.engine.model.GoalSpec;
@@ -56,6 +57,7 @@ public final class Main {
             case "tune": m.tune(dir, rest); break;
             case "solve": m.solve(dir, rest); break;
             case "gears": m.gears(dir); break;
+            case "contraptions": m.contraptions(dir); break;
             case "bot": m.botCurve(dir, rest); break;
             case "trace": m.trace(dir, rest); break;
             case "forge": BlueprintForge.forgeAll(dir, rest); break;
@@ -100,6 +102,8 @@ public final class Main {
         checkEconomy(c);
         line("== Gear puzzles");
         checkGears(c);
+        line("== Contraption puzzles");
+        checkContraptions(c);
         line("== Blueprint puzzles");
         checkBlueprints(c);
         line("== Track Day");
@@ -119,9 +123,10 @@ public final class Main {
 
     void checkStructure(Content c) {
         Campaign camp = c.campaign;
-        if (camp.story.size() != 45) err("campaign must list 45 story levels, has " + camp.story.size());
-        if (camp.blueprints.size() != 12) err("campaign must list 12 Blueprints, has " + camp.blueprints.size());
-        if (camp.gears.size() != 9) err("campaign must list 9 gear puzzles, has " + camp.gears.size());
+        if (camp.story.size() != 75) err("campaign must list 75 story levels, has " + camp.story.size());
+        if (camp.blueprints.size() != 24) err("campaign must list 24 Blueprints, has " + camp.blueprints.size());
+        if (camp.gears.size() != 21) err("campaign must list 21 gear puzzles, has " + camp.gears.size());
+        if (camp.contraptions.size() != 8) err("campaign must list 8 contraptions, has " + camp.contraptions.size());
         for (int i = 0; i < camp.story.size(); i++) {
             String id = camp.story.get(i);
             Level L = c.levels.get(id);
@@ -152,6 +157,10 @@ public final class Main {
                 if (p == null || !p.source.equals("gear")) err(u.id + ": rewardPart must be a gear part");
             }
         }
+        for (Campaign.Unlockable u : camp.contraptions) {
+            if (!c.contraptions.containsKey(u.id)) err("contraption missing: " + u.id);
+            if (!camp.story.contains(u.unlockAfter)) err(u.id + ": unlockAfter " + u.unlockAfter + " is not a story level");
+        }
         // Every reward part is actually given by something.
         for (GarageCatalog.Part p : c.garage.parts.values()) {
             if (!p.source.equals("blueprint") && !p.source.equals("gear")) continue;
@@ -161,7 +170,7 @@ public final class Main {
             if (!given) err("reward part " + p.id + " is never awarded");
         }
         if (!c.garage.repairs.containsKey(camp.trackDayUnlock)) err("trackDayUnlock must be a repair id");
-        line("  " + c.levels.size() + " levels/blueprints, " + c.gears.size() + " gear puzzles checked");
+        line("  " + c.levels.size() + " levels/blueprints, " + c.gears.size() + " gear puzzles, " + c.contraptions.size() + " contraptions checked");
     }
 
     void checkLevel(Level L) {
@@ -232,9 +241,9 @@ public final class Main {
                     if (pr.repairAvailable(rep) && p.stars >= rep.stars && pr.doRepair(rep.id)) progressed = true;
             }
         }
-        if (!pr.garageComplete()) err("45 stars did not finish the garage");
+        if (!pr.garageComplete()) err("75 stars did not finish the garage");
         if (p.stars != 0) err("stars left over after finishing: " + p.stars);
-        if (p.starsEarned != 45) err("stars earned " + p.starsEarned + ", expected 45");
+        if (p.starsEarned != 75) err("stars earned " + p.starsEarned + ", expected 75");
         // Coins: the guaranteed minimum (base coins only, no leftover moves) buys one module for every slot.
         int cheapest = 0;
         for (GarageCatalog.Vehicle v : g.vehicles.values())
@@ -286,6 +295,20 @@ public final class Main {
             if (!r.solvable) { err(p.id + ": no solution with the tray"); continue; }
             if (p.witness != null && !GearVerifier.replay(p, p.witness)) err(p.id + ": recorded witness does not solve it");
             line(String.format("  %s solvable with %d gear(s), %d solution(s) at that size", p.id, r.minGears, r.solutionsAtMin));
+        }
+    }
+
+    void checkContraptions(Content c) {
+        for (Campaign.Unlockable u : c.campaign.contraptions) {
+            ContraptionPuzzle p = c.contraptions.get(u.id);
+            if (p == null) continue;
+            ContraptionVerifier.Result r = ContraptionVerifier.verify(p);
+            if (r.solvedAtStart) err(p.id + ": already solved without touching any pin or switch");
+            if (!r.solvable) { err(p.id + ": no winning pin/switch config"); continue; }
+            if (!p.witnessPins.isEmpty() || !p.witnessSwitches.isEmpty()) {
+                if (!ContraptionVerifier.replay(p)) err(p.id + ": recorded witness does not win");
+            }
+            line(String.format("  %s solvable (%d/%d configs win)", p.id, r.winningConfigs, r.totalConfigs));
         }
     }
 
@@ -436,10 +459,23 @@ public final class Main {
                 for (int k = 0; k < r.witness.size(); k++) {
                     int[] w = r.witness.get(k);
                     if (k > 0) sb.append(", ");
-                    sb.append('[').append(w[0]).append(", ").append(w[1]).append(", ").append(w[2]).append(']');
+                    sb.append('[').append(w[0]).append(", ").append(w[1]).append(", ").append(w[2]).append(", ").append(w.length > 3 ? w[3] : 0).append(']');
                 }
                 sb.append(']');
                 rewriteRaw(c.gearFiles.get(p.id), "witness", sb.toString());
+            }
+        }
+    }
+
+    void contraptions(Path dir) throws IOException {
+        Content c = new Content(dir);
+        for (ContraptionPuzzle p : c.contraptions.values()) {
+            ContraptionVerifier.Result r = ContraptionVerifier.verify(p);
+            System.out.printf("%s: %s (%d/%d winning)%s%n", p.id, r.solvable ? "solvable" : "UNSOLVABLE",
+                    r.winningConfigs, r.totalConfigs, r.solvedAtStart ? "  !! solved at start" : "");
+            if (r.solvable) {
+                rewriteRaw(c.contraptionFiles.get(p.id), "witnessPins", r.witnessPins.toString());
+                rewriteRaw(c.contraptionFiles.get(p.id), "witnessSwitches", r.witnessSwitches.toString());
             }
         }
     }

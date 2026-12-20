@@ -15,26 +15,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Story Level Picker: replay any unlocked level across all 3 bays in Solo or Together Mode.
+ * Story Level Picker: replay any unlocked level across all 5 bays in Solo or Together Mode.
  */
 public final class LevelSelectScreen extends Screen {
     private int bay;
     private final Button back;
-    private final Button[] bayTabs = new Button[3];
+    private final Button[] bayTabs = new Button[5];
     private final List<Button> cards = new ArrayList<>();
     private final List<String> levelIds = new ArrayList<>();
 
     public LevelSelectScreen(final Game g, int initialBay) {
         super(g);
-        this.bay = Math.max(1, Math.min(3, initialBay));
+        this.bay = Math.max(1, Math.min(5, initialBay));
         back = new Button("Garage", 0xFFBDB6A8, new Runnable() { @Override public void run() { g.pop(); } });
         buttons.add(back);
-        for (int k = 0; k < 3; k++) {
+        for (int k = 0; k < 5; k++) {
             final int n = k + 1;
             bayTabs[k] = new Button("Bay " + n, 0xFFE8C89A, new Runnable() {
                 @Override public void run() { bay = n; rebuildCards(); }
             });
-            bayTabs[k].textSize = 26;
+            bayTabs[k].textSize = 23;
             buttons.add(bayTabs[k]);
         }
         rebuildCards();
@@ -64,7 +64,9 @@ public final class LevelSelectScreen extends Screen {
     public void layout(float vw, float vh) {
         super.layout(vw, vh);
         back.at(24, 20, 180, 78);
-        for (int k = 0; k < 3; k++) bayTabs[k].at(vw / 2 - 260 + k * 180, 20, 165, 72);
+        float tw = Math.min(148, (vw - 260) / 5f - 10);
+        float tx0 = 224 + (vw - 260 - 5 * (tw + 10)) / 2f;
+        for (int k = 0; k < 5; k++) bayTabs[k].at(tx0 + k * (tw + 10), 20, tw, 72);
         int cols = 5;
         float cw = Math.min(220, (vw - 120) / cols - 20), ch = 122;
         float x0 = (vw - cols * (cw + 20) + 20) / 2;
@@ -76,7 +78,7 @@ public final class LevelSelectScreen extends Screen {
     @Override
     public void update(float dt) {
         super.update(dt);
-        for (int k = 0; k < 3; k++) bayTabs[k].color = (bay == k + 1) ? 0xFFFFE066 : 0xFFE8C89A;
+        for (int k = 0; k < 5; k++) bayTabs[k].color = (bay == k + 1) ? 0xFFFFE066 : 0xFFE8C89A;
         for (int k = 0; k < cards.size(); k++) {
             String id = levelIds.get(k);
             boolean unlocked = g.progress.storyUnlocked(id);
@@ -90,7 +92,7 @@ public final class LevelSelectScreen extends Screen {
 
     @Override
     public void draw(Canvas c) {
-        int bg = bay == 2 ? 0xFF4F6B57 : bay == 3 ? 0xFF3E5566 : 0xFF7A4A38;
+        int bg = bay == 2 ? 0xFF4F6B57 : bay == 3 ? 0xFF3E5566 : bay == 4 ? 0xFF4A535C : bay == 5 ? 0xFF1F2D46 : 0xFF7A4A38;
         Draw.rrectGrad(c, 0, 0, vw, vh, 0, Pal.lighter(bg, 0.14f), bg, 0);
         Ui.label(c, g.content.garage.bay(bay).name + " — Replay Levels", 230, 126, 30, 0xFFFDFBF5, Paint.Align.LEFT);
         drawButtons(c);

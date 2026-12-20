@@ -1,0 +1,24 @@
+{
+  "id": "bp-24",
+  "kind": "BLUEPRINT",
+  "index": 24,
+  "title": "Hyper-Flux Blueprint",
+  "moves": 4,
+  "exactMoves": 4,
+  "colors": 4,
+  "seed": 12518,
+  "baseCoins": 0,
+  "boNote": "Master Blueprint 24! Four moves to unlock the Volt's Hyper-Flux Drive.",
+  "tutorial": "Read the board, check the refills, and strike with precision.",
+  "layout": ["RBGYGG", "GGRBBY", "YBGRYY", "RYBYGG", "vGRBYR", "mBYGBm"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "......", "......", ".i..i.", "......", "......"],
+  "refills": ["RRBBGRYRRYYYGG", "BYRRGBBYBGRYBB", "GRBBBBGGGGGGYG", "YGYRYGBYRGYYBR", "BGYRGYBBRYBRYR", "RYYYGYYYRRBRBG"],
+  "goals": [{
+      "type": "ICE"
+    }, {
+      "type": "MAGNET"
+    }],
+  "witness": [[0, 18, 24, -1], [0, 1, 7, -1], [0, 13, 19, -1], [0, 24, 30, -1]],
+  "forgeStats": "first moves that win 3/10, noisy play wins 0%"
+}

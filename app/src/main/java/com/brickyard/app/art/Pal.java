@@ -47,6 +47,11 @@ public final class Pal {
         if (n.contains("silver")) return 0xFFB8C2CC;
         if (n.contains("purple")) return 0xFF5B2A86;
         if (n.contains("lime")) return 0xFF9BE22E;
+        if (n.contains("yellow") || n.contains("quarry")) return 0xFFF2BE22;
+        if (n.contains("arctic") || n.contains("white")) return 0xFFEAF2F8;
+        if (n.contains("cyan") || n.contains("electric")) return 0xFF1CC5DC;
+        if (n.contains("magenta") || n.contains("solar")) return 0xFFD93B8A;
+        if (n.contains("chrome") || n.contains("rocket")) return 0xFFC5D0DA;
         return 0xFFE03B2E;
     }
 

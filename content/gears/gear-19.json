@@ -1,0 +1,48 @@
+{
+ "id": "gear-19",
+ "index": 19,
+ "bay": 5,
+ "title": "Double Speed Ratchet",
+ "prompt": "Spin the CCW ratchet at TWICE motor speed.",
+ "lesson": "Hit 2x speed AND match the ratchet arrow at the same time!",
+ "boNote": "Speed AND direction \u2014 test your gears like a pro engineer.",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 16,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "teeth": 16,
+   "role": "fixed",
+   "label": "Idler"
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CCW",
+   "wantSpeed": 2,
+   "label": "Ratchet",
+   "ratchet": "CCW"
+  }
+ ],
+ "tray": [
+  1,
+  2,
+  1
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 25,
+ "hintConcept": "Bridge Motor and Idler with a 16T gear at the centre (7,5)!",
+ "witness": [[7, 5, 16, 0]]
+}

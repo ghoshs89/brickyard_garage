@@ -1,0 +1,58 @@
+{
+ "id": "gear-18",
+ "index": 18,
+ "bay": 5,
+ "title": "Twin Output Stack",
+ "prompt": "Drive the top gauge at 4x CW AND the bottom rotor at 2x CCW.",
+ "lesson": "A single stacked axle can split power to two different layers at different speeds!",
+ "boNote": "One axle feeding two speeds. That's how a real transmission works.",
+ "w": 18,
+ "h": 12,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 16,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "teeth": 8,
+   "role": "fixed",
+   "label": "Hub"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 4,
+   "label": "Gauge",
+   "layer": 1
+  },
+  {
+   "x": 6,
+   "y": 9,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CCW",
+   "wantSpeed": 2,
+   "label": "Rotor"
+  }
+ ],
+ "tray": [
+  2,
+  2,
+  0
+ ],
+ "maxPlace": 2,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 25,
+ "allowStack": true,
+ "hintConcept": "Place a 16T on Layer 1 at Hub (for the Gauge), and an 8T on Layer 0 between Hub and Rotor!",
+  "witness": [[6, 7, 8, 0], [6, 5, 16, 1]]
+}

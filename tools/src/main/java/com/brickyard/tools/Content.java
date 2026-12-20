@@ -1,6 +1,7 @@
 package com.brickyard.tools;
 
 import com.brickyard.engine.cars.GarageCatalog;
+import com.brickyard.engine.contraptions.ContraptionPuzzle;
 import com.brickyard.engine.gears.GearPuzzle;
 import com.brickyard.engine.model.Level;
 import com.brickyard.engine.profile.Campaign;
@@ -22,6 +23,8 @@ public final class Content {
     public final Map<String, Path> levelFiles = new LinkedHashMap<>();
     public final Map<String, GearPuzzle> gears = new LinkedHashMap<>();
     public final Map<String, Path> gearFiles = new LinkedHashMap<>();
+    public final Map<String, ContraptionPuzzle> contraptions = new LinkedHashMap<>();
+    public final Map<String, Path> contraptionFiles = new LinkedHashMap<>();
     public final Campaign campaign;
     public final GarageCatalog garage;
     public final List<String> rawTexts = new ArrayList<>();
@@ -53,6 +56,15 @@ public final class Content {
             if (gears.containsKey(p.id)) throw new IllegalArgumentException("duplicate gear puzzle " + p.id);
             gears.put(p.id, p);
             gearFiles.put(p.id, f);
+        }
+        Path cd = dir.resolve("contraptions");
+        if (Files.isDirectory(cd)) for (Path f : sorted(cd)) {
+            String txt = read(f);
+            rawTexts.add(txt);
+            ContraptionPuzzle cp = ContraptionPuzzle.parse(txt);
+            if (contraptions.containsKey(cp.id)) throw new IllegalArgumentException("duplicate contraption " + cp.id);
+            contraptions.put(cp.id, cp);
+            contraptionFiles.put(cp.id, f);
         }
         String camp = read(dir.resolve("campaign.json"));
         String gar = read(dir.resolve("garage.json"));

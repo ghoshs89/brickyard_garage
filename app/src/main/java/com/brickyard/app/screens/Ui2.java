@@ -29,6 +29,8 @@ final class Ui2 {
             case OIL: c.drawBitmap(art.oil(), null, r, null); break;
             case PART: c.drawBitmap(art.part(), null, r, null); break;
             case CLAMP: c.drawBitmap(art.clamp(1), null, r, null); break;
+            case ICE: c.drawBitmap(art.ice(1), null, r, null); break;
+            case MAGNET: c.drawBitmap(art.magnet(2), null, r, null); break;
             case RUST:
                 Draw.rrect(c, x + 4, y + 4, x + size - 4, y + size - 4, 6, Pal.RUST, 3);
                 Draw.circle(c, x + size * 0.35f, y + size * 0.4f, size * 0.1f, Pal.RUST_DARK, 0);

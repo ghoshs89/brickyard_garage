@@ -1,0 +1,49 @@
+{
+ "id": "gear-10",
+ "index": 10,
+ "bay": 4,
+ "title": "Stacked x4",
+ "prompt": "Make the winch axle spin FOUR times as fast as the motor using the upper layer.",
+ "lesson": "Two gears sharing one axle lock together! Big->small on Layer 0 (x2) stacked with Big->small on Layer 1 (x2) makes x4.",
+ "boNote": "When one gear stage isn't fast enough, stack another stage right on top of it!",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 16,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "teeth": 8,
+   "role": "fixed",
+   "label": "Stage 1"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 4,
+   "label": "Fast shaft",
+   "layer": 1
+  }
+ ],
+ "tray": [
+  1,
+  2,
+  0
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 20,
+ "allowStack": true,
+ "hintConcept": "Stack a 16T gear on Layer 1 right on top of Stage 1 to multiply speed again!",
+ "witness": [[6, 5, 16, 1]]
+}

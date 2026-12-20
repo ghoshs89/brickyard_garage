@@ -1,0 +1,43 @@
+{
+ "id": "b4-01",
+ "kind": "STORY",
+ "bay": 4,
+ "index": 46,
+ "title": "Frost Sheet",
+ "difficulty": "WARMUP",
+ "moves": 13,
+ "colors": 5,
+ "seed": 2702,
+ "baseCoins": 12,
+ "layout": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  ".iiiiii.",
+  ".iiiiii.",
+  "........"
+ ],
+ "goals": [
+  {
+   "type": "ICE"
+  },
+  {
+   "type": "COLOR",
+   "color": "RED",
+   "count": 36
+  }
+ ],
+ "tutorial": "Frost Ice traps bricks underneath! Match inside OR right next to the ice to crack it away."
+}

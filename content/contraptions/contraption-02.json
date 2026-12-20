@@ -1,0 +1,20 @@
+{
+ "id": "contraption-02",
+ "index": 2,
+ "bay": 1,
+ "title": "Flip the Switch",
+ "prompt": "Aim the chute switch so the steel ball rolls into the bucket.",
+ "lesson": "Tap a flip switch to toggle its arrow left or right.",
+ "boNote": "Switches steer rolling parts without wasting a move.",
+ "hintConcept": "Flip the switch to point toward the bucket column on the right.",
+ "rewardCoins": 20,
+ "rewardTool": "CLAW",
+ "grid": [
+  "#.S..#",
+  "#.L..#",
+  "#X.B.#",
+  "######"
+ ],
+ "witnessPins": [],
+ "witnessSwitches": [8]
+}

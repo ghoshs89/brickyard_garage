@@ -1,0 +1,59 @@
+{
+ "id": "gear-20",
+ "index": 20,
+ "bay": 5,
+ "title": "Compound Belt Drive",
+ "prompt": "Step up to 4x speed across the upper layer to spin the far turret CCW!",
+ "lesson": "Stack a 16T gear on Layer 1 to turn Stage 1's 2x speed into 4x at the Spinner!",
+ "boNote": "Stacked gears keep their speed until they mesh with a smaller tooth count.",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 16,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "teeth": 8,
+   "role": "fixed",
+   "label": "Stage 1"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "teeth": 16,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 2,
+   "label": "Drive",
+   "layer": 1
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CCW",
+   "wantSpeed": 4,
+   "label": "Spinner",
+   "layer": 1
+  }
+ ],
+ "tray": [
+  1,
+  2,
+  1
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 25,
+ "allowStack": true,
+ "hintConcept": "Stack a 16T gear on Layer 1 directly on top of Stage 1 (6,5)!",
+  "witness": [[6, 5, 16, 1]]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "gear-21",
+ "index": 21,
+ "bay": 5,
+ "title": "Grand Speed Lab",
+ "prompt": "Hit x9 speed on the CW ratchet turbine!",
+ "lesson": "Stack a 24T gear on Layer 1 to turn 3x into 9x, and keep the CW ratchet spinning free.",
+ "boNote": "Last gear puzzle of the Brickyard. Show us everything you learned!",
+ "w": 18,
+ "h": 10,
+ "fixed": [
+  {
+   "x": 3,
+   "y": 5,
+   "teeth": 24,
+   "role": "motor",
+   "label": "Motor"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "teeth": 8,
+   "role": "fixed",
+   "label": "Stage 1"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "teeth": 8,
+   "role": "output",
+   "wantDir": "CW",
+   "wantSpeed": 9,
+   "label": "Rocket",
+   "layer": 1,
+   "ratchet": "CW"
+  }
+ ],
+ "tray": [
+  1,
+  1,
+  2
+ ],
+ "maxPlace": 1,
+ "belts": [],
+ "blocked": [],
+ "rewardCoins": 30,
+ "allowStack": true,
+ "hintConcept": "Stack a 24T gear on Layer 1 over Stage 1 (7,5) to multiply 3x by 3x = 9x CW!",
+ "witness": [[7, 5, 24, 1]]
+}

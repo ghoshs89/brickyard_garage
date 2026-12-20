@@ -1,0 +1,138 @@
+{
+ "id": "b4-15",
+ "kind": "STORY",
+ "bay": 4,
+ "index": 60,
+ "title": "Crane Bay Finale",
+ "difficulty": "CHALLENGE",
+ "moves": 15,
+ "colors": 5,
+ "seed": 3220,
+ "baseCoins": 12,
+ "layout": [
+  "........",
+  "~......~",
+  "...~~...",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "overlay": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  ".jjjjjj.",
+  ".jjjjjj.",
+  "........"
+ ],
+ "walls": [
+  {
+   "r": 3,
+   "c": 0,
+   "side": "below"
+  },
+  {
+   "r": 3,
+   "c": 1,
+   "side": "below"
+  },
+  {
+   "r": 3,
+   "c": 2,
+   "side": "below"
+  },
+  {
+   "r": 3,
+   "c": 3,
+   "side": "below"
+  },
+  {
+   "r": 3,
+   "c": 4,
+   "side": "below"
+  },
+  {
+   "r": 3,
+   "c": 5,
+   "side": "below"
+  },
+  {
+   "r": 3,
+   "c": 6,
+   "side": "below"
+  },
+  {
+   "r": 3,
+   "c": 7,
+   "side": "below"
+  }
+ ],
+ "portals": [
+  {
+   "from": [
+    3,
+    2
+   ],
+   "to": [
+    4,
+    2
+   ]
+  },
+  {
+   "from": [
+    3,
+    5
+   ],
+   "to": [
+    4,
+    5
+   ]
+  }
+ ],
+ "dispensers": [
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   5
+  ]
+ ],
+ "exits": [
+  [
+   7,
+   2
+  ],
+  [
+   7,
+   3
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   7,
+   5
+  ]
+ ],
+ "partsTotal": 2,
+ "goals": [
+  {
+   "type": "ICE"
+  },
+  {
+   "type": "OIL"
+  },
+  {
+   "type": "PART",
+   "count": 2
+  }
+ ],
+ "boNote": "The Titan rolls out once this floor melts. Keep the oil contained while cracks spread down below."
+}

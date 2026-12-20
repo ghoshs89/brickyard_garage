@@ -1,0 +1,24 @@
+{
+  "id": "bp-22",
+  "kind": "BLUEPRINT",
+  "index": 22,
+  "title": "Sub-Zero Coils",
+  "moves": 3,
+  "exactMoves": 3,
+  "colors": 4,
+  "seed": 808,
+  "baseCoins": 0,
+  "boNote": "Cold coils with power-ups ready. Line up the combo!",
+  "tutorial": "Break a coil early to open up the icy squares.",
+  "layout": ["YBGGYR", "BRBRYR", "BBGhBm", "RYGYBR", "mYRGYG", "BRYBYG"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "......", "......", "i.....", "....i.", "......"],
+  "refills": ["BYRGRYYBGRBBGR", "BYGBGYRGBYYGBY", "BGGYRGGBRRGBYG", "GRBBGGGGRRRBBR", "GBYRRYBYGRRBRR", "BGRBYBRBGGBYBR"],
+  "goals": [{
+      "type": "ICE"
+    }, {
+      "type": "MAGNET"
+    }],
+  "witness": [[0, 1, 7, -1], [0, 7, 13, -1], [0, 14, 15, -1]],
+  "forgeStats": "first moves that win 7/19, noisy play wins 12%"
+}

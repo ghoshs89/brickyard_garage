@@ -1,0 +1,22 @@
+{
+  "id": "bp-20",
+  "kind": "BLUEPRINT",
+  "index": 20,
+  "title": "Clamp Lockout",
+  "moves": 4,
+  "exactMoves": 4,
+  "colors": 4,
+  "seed": 21,
+  "baseCoins": 0,
+  "boNote": "Double clamps need steady focus. Count every hit.",
+  "tutorial": "Pick the move that hits two clamps at once.",
+  "layout": ["RRYRYG", "RGRBGR", "GvBBRY", "YRGYBG", "GGBBYh", "BYRGYY"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "....2.", "......", ".....2", "...2..", ".....2"],
+  "refills": ["YYGYYGYRBBRBYR", "YBRYGRBBGYBBBY", "RRGRGRYGGBBYBR", "BGBGRBRRYBBGRB", "RBBGYRRBBYBYBY", "BYBGBBBBYGRYBY"],
+  "goals": [{
+      "type": "CLAMP"
+    }],
+  "witness": [[0, 7, 8, -1], [0, 7, 13, -1], [0, 15, 21, -1], [0, 28, 29, -1]],
+  "forgeStats": "first moves that win 7/20, noisy play wins 1%"
+}

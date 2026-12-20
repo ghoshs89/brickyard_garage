@@ -1,0 +1,22 @@
+{
+ "id": "contraption-03",
+ "index": 3,
+ "bay": 2,
+ "title": "Two-Ball Chute",
+ "prompt": "Pull pins to drop BOTH steel balls into the buckets and dodge the pit.",
+ "lesson": "One ball drops down the left, the other down the right \u2014 pull both safe pins.",
+ "boNote": "Double jobs are just two simple jobs side by side.",
+ "hintConcept": "Both balls need their own pins pulled, and the switch must steer away from the pit.",
+ "rewardCoins": 22,
+ "rewardTool": "BROOM",
+ "grid": [
+  "#S..S#",
+  "#P..P#",
+  "#\\..R#",
+  "#.PXB#",
+  "#.B.##",
+  "######"
+ ],
+ "witnessPins": [20, 7, 10],
+ "witnessSwitches": []
+}

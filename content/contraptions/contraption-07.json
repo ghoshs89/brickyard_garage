@@ -1,0 +1,23 @@
+{
+ "id": "contraption-07",
+ "index": 7,
+ "bay": 4,
+ "title": "Quarry Dual Plate",
+ "prompt": "Two heavy balls! Open both gates and steer past the oil pit.",
+ "lesson": "Each numbered plate opens only its matching gate (1 -> a, 2 -> b).",
+ "boNote": "In the quarry, every gate has its own latch. Match the numbers!",
+ "hintConcept": "Pull both upper pins and steer the center switch right toward bucket B.",
+ "rewardCoins": 30,
+ "rewardTool": "WRENCH",
+ "grid": [
+  "#H.#H.#S#",
+  "#P.#P.#P#",
+  "#1.#2.#a#",
+  "#B.#B.#b#",
+  "###L..#.#",
+  "##X.###B#",
+  "#########"
+ ],
+ "witnessPins": [16, 10, 13],
+ "witnessSwitches": []
+}

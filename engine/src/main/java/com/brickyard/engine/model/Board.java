@@ -20,8 +20,9 @@ public final class Board {
     public byte[] entity;   // Kinds.EMPTY / PIECE / CRATE / OIL / PART
     public byte[] color;    // piece colour, or -1
     public byte[] power;    // Kinds.NONE / NITRO_H / ...
-    public byte[] layers;   // crate layers
+    public byte[] layers;   // crate or magnet coil layers
     public byte[] clamp;    // wheel clamp layers on a piece
+    public byte[] ice;      // frost ice layers (1..2) on a cell; cracks from direct OR adjacent matches
     public byte[] floor;    // Kinds.FLOOR_*
     public int[] uid;       // stable identity per entity, for animation
 
@@ -36,6 +37,12 @@ public final class Board {
     public int[] initialRemaining;    // per goal: remaining at the start, for "closest yet" progress
     public int[] tools = new int[3];  // mechanic tools available during this attempt
 
+    // Run highlights (shown on the Loss screen so every attempt celebrates planning)
+    public int powersBuilt;
+    public int combosFired;
+    public int obstaclesHit;
+    public int maxCascade;
+
     private Board(Level level, long seed) {
         this.level = level;
         this.rows = level.rows;
@@ -47,6 +54,7 @@ public final class Board {
         power = new byte[n];
         layers = new byte[n];
         clamp = new byte[n];
+        ice = new byte[n];
         floor = new byte[n];
         uid = new int[n];
         refillPos = new int[cols];
@@ -102,6 +110,9 @@ public final class Board {
                     layers[i] = (byte) (ch - '0');
                 } else if (ch == '~') {
                     entity[i] = Kinds.OIL;
+                } else if (ch == 'm') {
+                    entity[i] = Kinds.MAGNET;
+                    layers[i] = 2;
                 } else if (ch == '*') {
                     entity[i] = Kinds.PART;
                     partsSpawned++;
@@ -110,6 +121,8 @@ public final class Board {
                     power[i] = (byte) ("hvuas".indexOf(ch) + 1);
                 } else throw new IllegalArgumentException(level.id + ": unknown layout char '" + ch + "'");
                 if (ov == '1' || ov == '2') clamp[i] = (byte) (ov - '0');
+                else if (ov == 'i') ice[i] = 1;
+                else if (ov == 'j') ice[i] = 2;
                 uid[i] = nextUid++;
             }
     }
@@ -156,7 +169,7 @@ public final class Board {
 
     /** Can this cell's content be swapped or fall? */
     public boolean movable(int i) {
-        return level.active[i] && (entity[i] == Kinds.PIECE || entity[i] == Kinds.PART) && clamp[i] == 0;
+        return level.active[i] && (entity[i] == Kinds.PIECE || entity[i] == Kinds.PART) && clamp[i] == 0 && ice[i] == 0;
     }
 
     public int count(byte kind) {
@@ -177,12 +190,24 @@ public final class Board {
         return k;
     }
 
+    public int countIce() {
+        int k = 0;
+        for (int i = 0; i < n; i++) if (ice[i] > 0) k++;
+        return k;
+    }
+
     /** What is still left for goal g. 0 or less means the goal is done. */
     public int remaining(int g) {
         GoalSpec s = level.goals.get(g);
         switch (s.type) {
             case OIL: return count(Kinds.OIL);
             case RUST: return countFloor(Kinds.FLOOR_RUST);
+            case MAGNET:
+                if (s.count == GoalSpec.ALL) return count(Kinds.MAGNET);
+                return s.count - collected[g];
+            case ICE:
+                if (s.count == GoalSpec.ALL) return countIce();
+                return s.count - collected[g];
             case TRACK: {
                 int need = s.count == GoalSpec.ALL ? activeCells() : s.count;
                 return need - countFloor(Kinds.FLOOR_TRACK);
@@ -233,6 +258,7 @@ public final class Board {
         b.power = power.clone();
         b.layers = layers.clone();
         b.clamp = clamp.clone();
+        b.ice = ice.clone();
         b.floor = floor.clone();
         b.uid = uid.clone();
         b.movesLeft = movesLeft;
@@ -244,6 +270,10 @@ public final class Board {
         b.collected = collected.clone();
         b.initialRemaining = initialRemaining.clone();
         b.tools = tools.clone();
+        b.powersBuilt = powersBuilt;
+        b.combosFired = combosFired;
+        b.obstaclesHit = obstaclesHit;
+        b.maxCascade = maxCascade;
         return b;
     }
 
@@ -254,7 +284,7 @@ public final class Board {
             h = (h ^ entity[i]) * 1099511628211L;
             h = (h ^ color[i]) * 1099511628211L;
             h = (h ^ power[i]) * 1099511628211L;
-            h = (h ^ (layers[i] | clamp[i] << 3 | floor[i] << 6)) * 1099511628211L;
+            h = (h ^ (layers[i] | clamp[i] << 3 | floor[i] << 6 | ice[i] << 9)) * 1099511628211L;
         }
         for (int c = 0; c < cols; c++) h = (h ^ refillPos[c]) * 1099511628211L;
         for (int g : collected) h = (h ^ g) * 1099511628211L;
@@ -273,6 +303,7 @@ public final class Board {
         m.put("power", bytes(power));
         m.put("layers", bytes(layers));
         m.put("clamp", bytes(clamp));
+        m.put("ice", bytes(ice));
         m.put("floor", bytes(floor));
         m.put("uid", ints(uid));
         m.put("movesLeft", movesLeft);
@@ -285,6 +316,10 @@ public final class Board {
         m.put("collected", ints(collected));
         m.put("initialRemaining", ints(initialRemaining));
         m.put("tools", ints(tools));
+        m.put("powersBuilt", powersBuilt);
+        m.put("combosFired", combosFired);
+        m.put("obstaclesHit", obstaclesHit);
+        m.put("maxCascade", maxCascade);
         return m;
     }
 
@@ -296,6 +331,8 @@ public final class Board {
         b.power = toBytes(Json.getList(m, "power"), b.n);
         b.layers = toBytes(Json.getList(m, "layers"), b.n);
         b.clamp = toBytes(Json.getList(m, "clamp"), b.n);
+        List<Object> iceList = Json.getList(m, "ice");
+        b.ice = iceList.size() == b.n ? toBytes(iceList, b.n) : new byte[b.n];
         b.floor = toBytes(Json.getList(m, "floor"), b.n);
         b.uid = toInts(Json.getList(m, "uid"), b.n);
         b.movesLeft = Json.getInt(m, "movesLeft", 0);
@@ -308,6 +345,10 @@ public final class Board {
         b.collected = toInts(Json.getList(m, "collected"), level.goals.size());
         b.initialRemaining = toInts(Json.getList(m, "initialRemaining"), level.goals.size());
         b.tools = toInts(Json.getList(m, "tools"), 3);
+        b.powersBuilt = Json.getInt(m, "powersBuilt", 0);
+        b.combosFired = Json.getInt(m, "combosFired", 0);
+        b.obstaclesHit = Json.getInt(m, "obstaclesHit", 0);
+        b.maxCascade = Json.getInt(m, "maxCascade", 0);
         return b;
     }
 
@@ -347,6 +388,7 @@ public final class Board {
                 if (!level.active[i]) ch = '#';
                 else if (entity[i] == Kinds.EMPTY) ch = '_';
                 else if (entity[i] == Kinds.CRATE) ch = (char) ('0' + layers[i]);
+                else if (entity[i] == Kinds.MAGNET) ch = 'm';
                 else if (entity[i] == Kinds.OIL) ch = '~';
                 else if (entity[i] == Kinds.PART) ch = '*';
                 else if (power[i] != Kinds.NONE) ch = "?hvuas".charAt(power[i]);

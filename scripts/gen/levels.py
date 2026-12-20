@@ -56,12 +56,12 @@ LEVELS = []
 
 
 def level(n, title, goals, layout, difficulty="WARMUP", colors=5, floor=None, overlay=None, walls=None,
-          portals=None, dispensers=None, exits=None, parts=0, conveyors=None, tutorial="", bo=""):
+          portals=None, dispensers=None, exits=None, parts=0, conveyors=None, tutorial="", bo="", base_coins=10):
     bay = (n - 1) // 15 + 1
     d = {
         "id": f"b{bay}-{(n - 1) % 15 + 1:02d}",
         "kind": "STORY", "bay": bay, "index": n, "title": title, "difficulty": difficulty,
-        "moves": 30, "colors": colors, "seed": 1000 + n * 37, "baseCoins": 10,
+        "moves": 30, "colors": colors, "seed": 1000 + n * 37, "baseCoins": base_coins,
         "layout": rows_of(layout),
     }
     if floor: d["floor"] = rows_of(floor)
@@ -266,6 +266,118 @@ level(45, "Car Show Finale", [G("TRACK", count=46), G("OIL"), G("CLAMP")], L, di
       overlay=O, portals=[((3, 3), (4, 3)), ((3, 4), (4, 4))],
       bo="Show night. Everything you've learned, all at once. Take your time. The crowd will wait.")
 
+# ============================================================ Bay 4: Heavy Construction & Crane Bay
+L = grid(); O = grid(); put(O, rect(5, 1, 6, 6), "i")
+level(46, "Frost Sheet", [G("ICE"), G("COLOR", "RED", 36)], L, overlay=O, base_coins=12,
+      tutorial="Frost Ice traps bricks underneath! Match inside OR right next to the ice to crack it away.")
+
+L = grid(); O = grid(); put(O, rect(4, 2, 5, 5), "j"); put(O, rect(6, 1, 6, 6), "i")
+level(47, "Deep Freeze", [G("ICE"), G("COLOR", "BLUE", 40)], L, overlay=O, base_coins=12,
+      tutorial="Thick Frost Ice has 2 layers. Match next to it twice to melt it clean.")
+
+L = grid(); put(L, rect(7, 0, 7, 7), "2"); O = grid(); put(O, rect(3, 1, 4, 6), "i")
+level(48, "Quarry Crates", [G("ICE"), G("CRATE")], L, overlay=O, base_coins=12)
+
+L = grid(); O = grid(); put(O, rect(2, 1, 5, 2) + rect(2, 5, 5, 6), "j")
+level(49, "Twin Ice Blocks", [G("ICE"), G("COLOR", "YELLOW", 45)], L, difficulty="CHALLENGE", overlay=O, base_coins=12,
+      bo="Two big blocks of ice on the sides. Build a Nitro aiming across both — crack 'em together.")
+
+L = grid(); O = grid(); put(O, rect(2, 2, 3, 5), "j"); put(O, rect(4, 1, 4, 6), "i"); put(O, rect(5, 2, 5, 5), "2")
+level(50, "Frozen Clamps", [G("ICE"), G("CLAMP")], L, overlay=O, base_coins=12)
+
+L = grid(); walls = [(3, c, "below") for c in range(8)]; O = grid(); put(O, rect(5, 1, 6, 6), "i")
+level(51, "Cold Chute", [G("ICE"), G("COLOR", "GREEN", 45)], L, walls=walls, overlay=O,
+      portals=[((3, 1), (4, 3)), ((3, 6), (4, 4))], base_coins=12)
+
+L = grid(); O = grid(); put(O, rect(5, 2, 6, 5), "i")
+level(52, "Frozen Parts", [G("PART", count=3), G("ICE")], L, overlay=O,
+      dispensers=[(0, 2), (0, 5)], exits=bottom_row(L), parts=3, base_coins=12)
+
+L = grid(); F = grid(); put(F, rect(2, 1, 6, 6), "r"); O = grid(); put(O, rect(4, 2, 5, 5), "j")
+level(53, "Frost and Rust", [G("ICE"), G("RUST")], L, difficulty="CHALLENGE", floor=F, overlay=O, base_coins=12,
+      bo="Frost locks the bricks above the rust. Melt the ice first, then polish underneath.")
+
+L = grid(); put(L, [(0, 0), (0, 7), (7, 0), (7, 7), (3, 3), (3, 4)], "~"); O = grid(); put(O, rect(5, 1, 5, 6), "i")
+level(54, "Icy Oil", [G("ICE"), G("OIL")], L, overlay=O, base_coins=12)
+
+L = grid(); O = grid(); put(O, rect(2, 2, 5, 5), "i")
+level(55, "Line of Frost", [G("ICE"), G("COLOR", "RED", 55)], L, overlay=O, conveyors=[ring(2, 2, 5, 5)], base_coins=12)
+
+L = grid(); put(L, [(6, 0), (6, 1), (6, 6), (6, 7), (7, 0), (7, 7)], "2"); O = grid(); put(O, rect(3, 0, 3, 7), "i")
+level(56, "Crane Span", [G("ICE"), G("CRATE"), G("COLOR", "ORANGE", 40)], L, overlay=O, base_coins=12)
+
+L = grid(); walls = [(r, 3, "right") for r in range(8)]; O = grid(); put(O, [(2, 1), (3, 1), (4, 1), (2, 6), (3, 6), (4, 6)], "j")
+level(57, "Split Quarry", [G("ICE"), G("COLOR", "BLUE", 50)], L, difficulty="CHALLENGE", walls=walls, overlay=O, base_coins=12,
+      bo="Ice down each side of the steel wall. Pick one side, clear it fast, then tackle the other.")
+
+L = grid(); F = grid(); put(F, [(7, 3), (7, 4)], "t"); O = grid(); put(O, [(4, 2), (4, 3), (4, 4), (4, 5)], "i")
+level(58, "Frost Track", [G("TRACK", count=46), G("ICE")], L, floor=F, overlay=O, base_coins=12)
+
+L = grid(); put(L, rect(7, 2, 7, 5), "2"); O = grid(); put(O, [(4, 0), (4, 1), (4, 6), (4, 7)], "j"); put(O, [(5, 3), (5, 4)], "1")
+level(59, "Titan Haul", [G("ICE"), G("CRATE"), G("CLAMP")], L, overlay=O, base_coins=12)
+
+L = grid(); walls = [(3, c, "below") for c in range(8)]; O = grid(); put(O, rect(5, 1, 6, 6), "j")
+put(L, [(1, 0), (1, 7), (2, 3), (2, 4)], "~")
+level(60, "Crane Bay Finale", [G("ICE"), G("OIL"), G("PART", count=2)], L, difficulty="CHALLENGE",
+      walls=walls, overlay=O, portals=[((3, 2), (4, 2)), ((3, 5), (4, 5))],
+      dispensers=[(0, 2), (0, 5)], exits=[(7, 2), (7, 3), (7, 4), (7, 5)], parts=2, base_coins=12,
+      bo="The Titan rolls out once this floor melts. Keep the oil contained while cracks spread down below.")
+
+# ============================================================ Bay 5: Speed Lab & Rocket Strip
+L = grid(); put(L, [(3, 2), (3, 5), (4, 3), (4, 4)], "m")
+level(61, "Magnet Coils", [G("MAGNET"), G("COLOR", "BLUE", 42)], L, base_coins=14,
+      tutorial="Magnet Coils take 2 hits. When one breaks, it fires a 4-way cross zap around it!")
+
+L = grid(); put(L, [(2, 2), (2, 5), (5, 2), (5, 5), (3, 3), (4, 4)], "m")
+level(62, "Chain Zap", [G("MAGNET"), G("COLOR", "RED", 45)], L, base_coins=14,
+      tutorial="Line up Magnet Coils so breaking one zaps its neighbor for free!")
+
+L = grid(); put(L, [(2, 3), (2, 4), (5, 3), (5, 4)], "m"); put(L, rect(7, 0, 7, 7), "1")
+level(63, "Coils and Crates", [G("MAGNET"), G("CRATE")], L, base_coins=14)
+
+L = grid(); put(L, [(2, 1), (2, 6), (5, 1), (5, 6), (3, 3), (3, 4)], "m"); O = grid(); put(O, rect(4, 2, 4, 5) + rect(6, 1, 6, 6), "j")
+level(64, "Ice Coil Grid", [G("MAGNET"), G("ICE")], L, difficulty="CHALLENGE", overlay=O, base_coins=14,
+      bo="Breaking a Magnet Coil cracks any Frost Ice beside it. Use the coils like wrenches!")
+
+L = grid(); put(L, [(3, 2), (3, 5), (4, 2), (4, 5)], "m"); F = grid(); put(F, rect(1, 1, 6, 6), "r")
+level(65, "Polarity Polish", [G("MAGNET"), G("RUST")], L, floor=F, base_coins=14)
+
+L = grid(); put(L, [(2, 2), (2, 5), (5, 2), (5, 5)], "m"); O = grid(); put(O, [(3, 2), (3, 3), (3, 4), (3, 5), (4, 2), (4, 3), (4, 4), (4, 5)], "2")
+level(66, "Clamped Coils", [G("MAGNET"), G("CLAMP")], L, overlay=O, base_coins=14)
+
+L = grid(); put(L, [(3, 1), (3, 6), (5, 3), (5, 4)], "m"); put(L, [(0, 0), (0, 7), (7, 0), (7, 7)], "~")
+level(67, "Slick Magnet", [G("MAGNET"), G("OIL")], L, base_coins=14)
+
+L = grid(); walls = [(3, c, "below") for c in range(8)]; put(L, [(1, 2), (1, 5), (5, 2), (5, 5)], "m")
+level(68, "Chute Coils", [G("MAGNET"), G("COLOR", "BLUE", 50)], L, difficulty="CHALLENGE", walls=walls,
+      portals=[((3, 0), (4, 3)), ((3, 7), (4, 4))], base_coins=14,
+      bo="Two chambers, two pairs of coils. Send a Nitro vertically or clear the top chamber first.")
+
+L = grid(); put(L, [(3, 3), (3, 4), (4, 3), (4, 4)], "m")
+level(69, "Conveyor Core", [G("MAGNET"), G("COLOR", "YELLOW", 55)], L, conveyors=[ring(2, 2, 5, 5)], base_coins=14)
+
+L = grid(); put(L, [(4, 2), (4, 5), (5, 3), (5, 4)], "m")
+level(70, "Rocket Parts", [G("PART", count=4), G("MAGNET")], L, dispensers=[(0, 2), (0, 5)], exits=bottom_row(L), parts=4, base_coins=14)
+
+L = grid(); put(L, [(3, 2), (3, 5), (4, 2), (4, 5)], "m"); F = grid(); put(F, [(7, 3), (7, 4)], "t")
+level(71, "Speed Track", [G("TRACK", count=52), G("MAGNET")], L, floor=F, base_coins=14)
+
+L = grid(); put(L, [(2, 2), (2, 5), (5, 2), (5, 5), (3, 3), (4, 4)], "m"); O = grid(); put(O, [(1, 2), (1, 5), (6, 2), (6, 5)], "j")
+level(72, "Twin-Jet Reactor", [G("MAGNET"), G("ICE"), G("COLOR", "GREEN", 40)], L, difficulty="CHALLENGE", overlay=O, base_coins=14,
+      bo="A thick frost ring around six live coils. Pop the center coils and let the zaps shatter the outer ice.")
+
+L = grid(); put(L, [(2, 3), (2, 4), (5, 3), (5, 4)], "m"); put(L, [(1, 0), (1, 7), (6, 0), (6, 7)], "~"); put(L, rect(7, 2, 7, 5), "2")
+level(73, "Launch Prep", [G("MAGNET"), G("OIL"), G("CRATE")], L, base_coins=14)
+
+L = grid(); put(L, [(3, 1), (3, 6), (4, 3), (4, 4)], "m"); F = grid(); put(F, rect(3, 0, 6, 7), "r"); O = grid(); put(O, [(2, 3), (2, 4)], "2")
+level(74, "Countdown Lab", [G("MAGNET"), G("RUST"), G("CLAMP")], L, floor=F, overlay=O, base_coins=14)
+
+L = grid(); walls = [(3, c, "below") for c in range(8)]; put(L, [(1, 2), (1, 5), (5, 2), (5, 5)], "m")
+put(L, [(0, 0), (0, 7)], "~"); F = grid(); put(F, [(7, 3), (7, 4)], "t"); O = grid(); put(O, [(6, 2), (6, 5)], "i")
+level(75, "Grand Rocket Finale", [G("MAGNET"), G("ICE"), G("TRACK", count=42), G("OIL")], L, difficulty="CHALLENGE",
+      walls=walls, floor=F, overlay=O, portals=[((3, 3), (4, 3)), ((3, 4), (4, 4))], base_coins=14,
+      bo="Bay 5 Grand Finale! Every trick in the Brickyard, side by side. Plan each move and light the rocket!")
+
 # ============================================================ write
 os.makedirs(os.path.join(ROOT, "levels"), exist_ok=True)
 existing_moves = {}
@@ -282,29 +394,46 @@ for d in LEVELS:
         json.dump(d, f, indent=1)
         f.write("\n")
 
-BP_AFTER = [3, 6, 9, 12, 15, 19, 22, 26, 30, 34, 38, 42]  # story level numbers
+BP_AFTER = [3, 6, 9, 12, 15, 19, 22, 26, 30, 34, 38, 42,
+            46, 48, 50, 52, 55, 58, 61, 63, 66, 69, 72, 74]  # story level numbers
 blueprints = [
     {"id": f"bp-{k:02d}", "unlockAfter": f"b{(BP_AFTER[k - 1] - 1) // 15 + 1}-{(BP_AFTER[k - 1] - 1) % 15 + 1:02d}",
      "rewardCoins": 15 + 5 * (k // 4), "rewardTool": ["WRENCH", "CLAW", "BROOM"][(k - 1) % 3]}
-    for k in range(1, 13)
+    for k in range(1, 25)
 ]
-# Reward parts: the golden engines come from Blueprints 4, 8 and 12.
+# Reward parts: the golden/special engines come from Blueprints 4, 8, 12, 18, and 24.
 blueprints[3]["rewardPart"] = "comet-engine-2"
 blueprints[7]["rewardPart"] = "trailblazer-engine-2"
 blueprints[11]["rewardPart"] = "apex-engine-2"
+blueprints[17]["rewardPart"] = "titan-engine-2"
+blueprints[23]["rewardPart"] = "volt-engine-2"
 
 gears = []
-repair_for = ["b1-r1", "b1-r3", "b1-r5", "b2-r1", "b2-r3", "b2-r5", "b3-r1", "b3-r3", "b3-r5"]
-gear_parts = {2: "comet-utility-2", 5: "trailblazer-utility-2", 8: "apex-utility-2"}
-for k in range(1, 10):
-    g = {"id": f"gear-{k:02d}", "unlockRepair": repair_for[k - 1], "rewardCoins": 15,
+repair_for = [
+    "b1-r1", "b1-r3", "b1-r5",
+    "b2-r1", "b2-r3", "b2-r5",
+    "b3-r1", "b3-r3", "b3-r5",
+    "b4-r1", "b4-r2", "b4-r3", "b4-r4", "b4-r5", "b4-r5",
+    "b5-r1", "b5-r2", "b5-r3", "b5-r4", "b5-r5", "b5-r5",
+]
+gear_parts = {2: "comet-utility-2", 5: "trailblazer-utility-2", 8: "apex-utility-2",
+              14: "titan-utility-2", 20: "volt-utility-2"}
+for k in range(1, 22):
+    g = {"id": f"gear-{k:02d}", "unlockRepair": repair_for[k - 1], "rewardCoins": 15 + (5 if k >= 10 else 0),
          "rewardTool": ["CLAW", "WRENCH", "BROOM"][(k - 1) % 3]}
     if k - 1 in gear_parts:
         g["rewardPart"] = gear_parts[k - 1]
     gears.append(g)
 
+CT_AFTER = [5, 11, 18, 25, 33, 41, 49, 62]
+contraptions = [
+    {"id": f"contraption-{k:02d}", "unlockAfter": f"b{(CT_AFTER[k - 1] - 1) // 15 + 1}-{(CT_AFTER[k - 1] - 1) % 15 + 1:02d}",
+     "rewardCoins": 18 + 2 * k, "rewardTool": ["WRENCH", "CLAW", "BROOM"][(k - 1) % 3]}
+    for k in range(1, 9)
+]
+
 campaign = {"story": [d["id"] for d in LEVELS], "levelsPerBay": 15, "blueprints": blueprints, "gears": gears,
-            "trackDayUnlock": "b3-r5"}
+            "contraptions": contraptions, "trackDayUnlock": "b3-r5"}
 with open(os.path.join(ROOT, "campaign.json"), "w") as f:
     json.dump(campaign, f, indent=1)
     f.write("\n")

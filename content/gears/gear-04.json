@@ -34,5 +34,5 @@
  "belts": [],
  "blocked": [],
  "rewardCoins": 15,
- "witness": [[6, 5, 16], [10, 5, 16]]
+ "witness": [[6, 5, 16, 0], [10, 5, 16, 0]]
 }

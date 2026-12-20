@@ -1,0 +1,22 @@
+{
+  "id": "bp-14",
+  "kind": "BLUEPRINT",
+  "index": 14,
+  "title": "Deep Frost Plan",
+  "moves": 3,
+  "exactMoves": 3,
+  "colors": 4,
+  "seed": 0,
+  "baseCoins": 0,
+  "boNote": "Thick ice needs two hits. Line up a Nitro to crack both layers fast.",
+  "tutorial": "Plan the first hit to set up the second.",
+  "layout": ["YBYBBG", "BBRYGu", "RGBBYG", "GGBYRR", "GYRGGY", "BYBGRY"],
+  "floor": ["......", "......", "......", "......", "......", "......"],
+  "overlay": ["......", "......", "......", "......", "....j.", "....jj"],
+  "refills": ["YRYRGGYBBBYGGB", "BYGBGBBYYBBRBG", "GBYGBGBBGRGGGR", "YGRBGBYBGRRRRG", "RBYRBYRBGYBBRG", "BYGYRRGGRBGYRG"],
+  "goals": [{
+      "type": "ICE"
+    }],
+  "witness": [[0, 10, 11, -1], [0, 7, 8, -1], [0, 22, 23, -1]],
+  "forgeStats": "first moves that win 6/16, noisy play wins 3%"
+}

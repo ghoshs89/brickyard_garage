@@ -14,7 +14,12 @@ import java.util.Set;
  * and the in-progress board. Serialised as one JSON file written atomically by the app.
  */
 public final class Profile {
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
+
+    public static final class CustomTrack {
+        public String name = "My Track";
+        public final List<String> segments = new ArrayList<>(); // segment types (length comes from catalog)
+    }
 
     public int stars;              // unspent
     public int starsEarned;        // lifetime, equals the number of distinct story levels won
@@ -37,6 +42,13 @@ public final class Profile {
     public final Map<String, Integer> carStripes = new LinkedHashMap<>();  // vehicle -> 0 none, 1 racing, 2 checkered, 3 lightning
     public final Map<String, Map<String, String>> ghostBuilds = new LinkedHashMap<>(); // "vehicle|track" -> previous equipped map
     public boolean mixParts;       // Cross-Fit Brick Mix: allow snapping owned parts across cars
+    public boolean fastAnim;       // 1.6x fast animation mode for brisk retries
+    public final Set<String> ownedChassisBlocks = new LinkedHashSet<>();
+    public final Map<String, List<String>> chassisLayout = new LinkedHashMap<>(); // vehicle -> 6 slot block IDs
+    public final Map<String, int[]> carGearbox = new LinkedHashMap<>();           // vehicle -> {driveTeeth, wheelTeeth}
+    public final Set<String> ownedTrackPieces = new LinkedHashSet<>();
+    public final List<CustomTrack> customTracks = new ArrayList<>();
+    public final Map<String, Integer> cupTrophies = new LinkedHashMap<>();        // cupId -> best place (1=Gold, 2=Silver, 3=Bronze)
 
     // settings
     public boolean sound = true, music = true;
@@ -83,6 +95,29 @@ public final class Profile {
         for (Map.Entry<String, Map<String, String>> e : ghostBuilds.entrySet()) gb.put(e.getKey(), new LinkedHashMap<String, Object>(e.getValue()));
         m.put("ghostBuilds", gb);
         m.put("mixParts", mixParts);
+        m.put("fastAnim", fastAnim);
+        m.put("ownedChassisBlocks", new ArrayList<Object>(ownedChassisBlocks));
+        Map<String, Object> cl = new LinkedHashMap<>();
+        for (Map.Entry<String, List<String>> e : chassisLayout.entrySet()) cl.put(e.getKey(), new ArrayList<Object>(e.getValue()));
+        m.put("chassisLayout", cl);
+        Map<String, Object> gb2 = new LinkedHashMap<>();
+        for (Map.Entry<String, int[]> e : carGearbox.entrySet()) {
+            List<Object> pair = new ArrayList<>();
+            pair.add((long) e.getValue()[0]);
+            pair.add((long) e.getValue()[1]);
+            gb2.put(e.getKey(), pair);
+        }
+        m.put("carGearbox", gb2);
+        m.put("ownedTrackPieces", new ArrayList<Object>(ownedTrackPieces));
+        List<Object> ctList = new ArrayList<>();
+        for (CustomTrack ct : customTracks) {
+            Map<String, Object> cm = new LinkedHashMap<>();
+            cm.put("name", ct.name);
+            cm.put("segments", new ArrayList<Object>(ct.segments));
+            ctList.add(cm);
+        }
+        m.put("customTracks", ctList);
+        m.put("cupTrophies", new LinkedHashMap<String, Object>(cupTrophies));
         m.put("sound", sound);
         m.put("music", music);
         m.put("playerName", playerName);
@@ -131,6 +166,26 @@ public final class Profile {
             p.ghostBuilds.put(e.getKey(), slots);
         }
         p.mixParts = Json.getBool(m, "mixParts", false);
+        p.fastAnim = Json.getBool(m, "fastAnim", false);
+        for (Object o : Json.getList(m, "ownedChassisBlocks")) p.ownedChassisBlocks.add((String) o);
+        for (Map.Entry<String, Object> e : Json.getMap(m, "chassisLayout").entrySet()) {
+            List<String> list = new ArrayList<>();
+            for (Object item : (List<Object>) e.getValue()) list.add(item == null ? "" : (String) item);
+            p.chassisLayout.put(e.getKey(), list);
+        }
+        for (Map.Entry<String, Object> e : Json.getMap(m, "carGearbox").entrySet()) {
+            List<Object> pair = (List<Object>) e.getValue();
+            if (pair.size() >= 2) p.carGearbox.put(e.getKey(), new int[]{((Number) pair.get(0)).intValue(), ((Number) pair.get(1)).intValue()});
+        }
+        for (Object o : Json.getList(m, "ownedTrackPieces")) p.ownedTrackPieces.add((String) o);
+        for (Object o : Json.getList(m, "customTracks")) {
+            Map<String, Object> cm = (Map<String, Object>) o;
+            CustomTrack ct = new CustomTrack();
+            ct.name = Json.getString(cm, "name", "My Track");
+            for (Object so : Json.getList(cm, "segments")) ct.segments.add((String) so);
+            if (!ct.segments.isEmpty()) p.customTracks.add(ct);
+        }
+        for (Map.Entry<String, Object> e : Json.getMap(m, "cupTrophies").entrySet()) p.cupTrophies.put(e.getKey(), ((Number) e.getValue()).intValue());
         p.sound = Json.getBool(m, "sound", true);
         p.music = Json.getBool(m, "music", true);
         p.playerName = Json.getString(m, "playerName", "Player");

@@ -44,11 +44,35 @@ public final class GarageCatalog {
 
     public static final class Vehicle {
         public String id, name, nickname, bay;
-        public int speed, grip, boost;
+        public int speed, grip, boost, weight = 5;
+    }
+
+    public static final class ChassisBlock {
+        public String id, name, blurb, color;
+        public int price, speed, grip, boost, weight;
+    }
+
+    public static final class TrackPiece {
+        public String type, name, blurb;
+        public double defaultLength;
+        public int price;
+        public boolean starter;
+    }
+
+    public static final class Rival {
+        public String name, vehicleId;
+        public int speed, grip, boost, weight, driveTeeth, wheelTeeth, colorHex;
+    }
+
+    public static final class Cup {
+        public String id, name, unlockBay;
+        public final List<String> tracks = new ArrayList<>();
+        public final List<Rival> rivals = new ArrayList<>();
+        public int rewardCoins;
     }
 
     public static final class Segment {
-        public String type; // ramp, straight, mud, hill
+        public String type; // ramp, straight, mud, hill, ice, boost, loop
         public double length;
     }
 
@@ -64,6 +88,9 @@ public final class GarageCatalog {
     public final Map<String, Vehicle> vehicles = new LinkedHashMap<>();
     public final Map<String, Part> parts = new LinkedHashMap<>();
     public final Map<String, Track> tracks = new LinkedHashMap<>();
+    public final Map<String, ChassisBlock> chassisBlocks = new LinkedHashMap<>();
+    public final Map<String, TrackPiece> trackPieces = new LinkedHashMap<>();
+    public final Map<String, Cup> cups = new LinkedHashMap<>();
 
     public static GarageCatalog parse(String json) {
         Map<String, Object> m = Json.parseObject(json);
@@ -125,6 +152,7 @@ public final class GarageCatalog {
             v.speed = Json.getInt(vm, "speed", 3);
             v.grip = Json.getInt(vm, "grip", 3);
             v.boost = Json.getInt(vm, "boost", 3);
+            v.weight = Json.getInt(vm, "weight", 5);
             put(g.vehicles, v.id, v);
         }
         Map<String, Integer> looks = new LinkedHashMap<>();
@@ -166,6 +194,55 @@ public final class GarageCatalog {
             t.silver = ((Number) med.get(1)).doubleValue();
             t.bronze = ((Number) med.get(2)).doubleValue();
             put(g.tracks, t.id, t);
+        }
+        for (Object o : Json.getList(m, "chassisBlocks")) {
+            Map<String, Object> bm = map(o);
+            ChassisBlock cb = new ChassisBlock();
+            cb.id = req(bm, "id");
+            cb.name = Json.getString(bm, "name", cb.id);
+            cb.blurb = Json.getString(bm, "blurb", "");
+            cb.color = Json.getString(bm, "color", "STEEL");
+            cb.price = Json.getInt(bm, "price", 0);
+            cb.speed = Json.getInt(bm, "speed", 0);
+            cb.grip = Json.getInt(bm, "grip", 0);
+            cb.boost = Json.getInt(bm, "boost", 0);
+            cb.weight = Json.getInt(bm, "weight", 0);
+            put(g.chassisBlocks, cb.id, cb);
+        }
+        for (Object o : Json.getList(m, "trackPieces")) {
+            Map<String, Object> pm = map(o);
+            TrackPiece tp = new TrackPiece();
+            tp.type = req(pm, "type");
+            tp.name = Json.getString(pm, "name", tp.type);
+            tp.blurb = Json.getString(pm, "blurb", "");
+            tp.defaultLength = Json.getDouble(pm, "length", 20);
+            tp.price = Json.getInt(pm, "price", 0);
+            tp.starter = Json.getBool(pm, "starter", false);
+            put(g.trackPieces, tp.type, tp);
+        }
+        for (Object o : Json.getList(m, "cups")) {
+            Map<String, Object> cm = map(o);
+            Cup cup = new Cup();
+            cup.id = req(cm, "id");
+            cup.name = Json.getString(cm, "name", cup.id);
+            cup.unlockBay = Json.getString(cm, "unlockBay", "");
+            cup.rewardCoins = Json.getInt(cm, "rewardCoins", 30);
+            for (Object to : Json.getList(cm, "tracks")) cup.tracks.add((String) to);
+            for (Object ro : Json.getList(cm, "rivals")) {
+                Map<String, Object> rm = map(ro);
+                Rival rv = new Rival();
+                rv.name = Json.getString(rm, "name", "Rival");
+                rv.vehicleId = Json.getString(rm, "vehicle", "comet");
+                rv.speed = Json.getInt(rm, "speed", 5);
+                rv.grip = Json.getInt(rm, "grip", 5);
+                rv.boost = Json.getInt(rm, "boost", 5);
+                rv.weight = Json.getInt(rm, "weight", 5);
+                rv.driveTeeth = Json.getInt(rm, "driveTeeth", 16);
+                rv.wheelTeeth = Json.getInt(rm, "wheelTeeth", 16);
+                rv.colorHex = Json.getInt(rm, "color", 0xFFE03B2E);
+                cup.rivals.add(rv);
+            }
+            put(g.cups, cup.id, cup);
         }
         return g;
     }

@@ -1,8 +1,10 @@
 package com.brickyard.engine.profile;
 
+import com.brickyard.engine.cars.BrickVehicleModel;
 import com.brickyard.engine.cars.GarageCatalog;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -44,6 +46,20 @@ public final class Progress {
     public boolean gearUnlocked(String id) {
         Campaign.Unlockable u = campaign.gear(id);
         return u != null && (p.debugUnlock || u.unlockAfter.isEmpty() || p.repairs.contains(u.unlockAfter));
+    }
+
+    public boolean contraptionUnlocked(String id) {
+        Campaign.Unlockable u = campaign.contraption(id);
+        return u != null && (p.debugUnlock || u.unlockAfter.isEmpty() || p.won.contains(u.unlockAfter));
+    }
+
+    public boolean cupUnlocked(GarageCatalog.Cup cup) {
+        if (p.debugUnlock || cup.unlockBay.isEmpty()) return true;
+        if (p.repairs.contains(cup.unlockBay)) return true;
+        for (GarageCatalog.Bay bay : catalog.bays) {
+            if (bay.id.equals(cup.unlockBay)) return bayComplete(bay.number);
+        }
+        return false;
     }
 
     public boolean trackDayUnlocked() {
@@ -110,6 +126,71 @@ public final class Progress {
 
     public Reward solveGear(String id) {
         return firstSolve(id, campaign.gear(id));
+    }
+
+    public Reward solveContraption(String id) {
+        return firstSolve(id, campaign.contraption(id));
+    }
+
+    public int recordCupFinish(String cupId, int place) {
+        GarageCatalog.Cup cup = catalog.cups.get(cupId);
+        if (cup == null || place < 1 || place > 3) return 0;
+        Integer prev = p.cupTrophies.get(cupId);
+        int coins = 0;
+        if (prev == null || place < prev) {
+            int full = place == 1 ? cup.rewardCoins : place == 2 ? cup.rewardCoins / 2 : cup.rewardCoins / 4;
+            int prevVal = prev == null ? 0 : (prev == 1 ? cup.rewardCoins : prev == 2 ? cup.rewardCoins / 2 : cup.rewardCoins / 4);
+            coins = Math.max(0, full - prevVal);
+            p.cupTrophies.put(cupId, place);
+            p.coins += coins;
+        }
+        return coins;
+    }
+
+    public List<String> chassisBlocksFor(String vehicle) {
+        List<String> list = p.chassisLayout.get(vehicle);
+        if (list == null) {
+            list = new java.util.ArrayList<>();
+            for (int k = 0; k < 6; k++) list.add("");
+            p.chassisLayout.put(vehicle, list);
+        }
+        while (list.size() < 6) list.add("");
+        return list;
+    }
+
+    public int[] gearboxFor(String vehicle) {
+        int[] gb = p.carGearbox.get(vehicle);
+        if (gb == null || gb.length < 2) {
+            gb = new int[]{16, 16};
+            p.carGearbox.put(vehicle, gb);
+        }
+        return gb;
+    }
+
+    public boolean buyChassisBlock(String blockId) {
+        GarageCatalog.ChassisBlock cb = catalog.chassisBlocks.get(blockId);
+        if (cb == null || p.ownedChassisBlocks.contains(blockId) || p.coins < cb.price) return false;
+        p.coins -= cb.price;
+        p.ownedChassisBlocks.add(blockId);
+        return true;
+    }
+
+    public boolean buyTrackPiece(String type) {
+        GarageCatalog.TrackPiece tp = catalog.trackPieces.get(type);
+        if (tp == null || tp.starter || p.ownedTrackPieces.contains(type) || p.coins < tp.price) return false;
+        p.coins -= tp.price;
+        p.ownedTrackPieces.add(type);
+        return true;
+    }
+
+    public boolean trackPieceUnlocked(String type) {
+        GarageCatalog.TrackPiece tp = catalog.trackPieces.get(type);
+        return tp != null && (tp.starter || p.ownedTrackPieces.contains(type) || p.debugUnlock);
+    }
+
+    public BrickVehicleModel vehicleModel(String vehicle) {
+        return new BrickVehicleModel(catalog, vehicle, equippedFor(vehicle), chassisBlocksFor(vehicle),
+                gearboxFor(vehicle)[0], gearboxFor(vehicle)[1]);
     }
 
     private Reward firstSolve(String id, Campaign.Unlockable u) {
